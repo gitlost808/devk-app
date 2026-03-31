@@ -2,7 +2,7 @@
   <div class="callback-page d-flex flex-column ga-6">
     <section class="hero">
       <div class="hero-copy">
-        <p class="text-overline mb-2 text-white">{{ t('callback.heroEyebrow') }}</p>
+        <p class="overline mb-2 text-white">{{ t('callback.heroEyebrow') }}</p>
         <h1 class="text-h3 font-weight-bold text-white">{{ t('callback.heroTitle') }}</h1>
         <p class="text-body-1 text-blue-grey-lighten-4 mt-3">
           {{ t('callback.heroBody') }}
@@ -20,7 +20,7 @@
       </div>
       <v-card class="hero-panel" elevation="0">
         <v-card-text class="pa-6">
-          <p class="text-overline mb-2">{{ t('callback.howItWorks') }}</p>
+          <p class="overline mb-2">{{ t('callback.howItWorks') }}</p>
           <ol class="hero-steps">
             <li>{{ t('callback.steps.one') }}</li>
             <li>{{ t('callback.steps.two') }}</li>
@@ -36,184 +36,110 @@
         <v-card class="form-card" elevation="0">
           <v-card-text class="pa-6 pa-md-8">
             <div class="d-flex flex-column ga-2 mb-6">
-              <p class="text-overline">{{ t('callback.formEyebrow') }}</p>
+              <p class="overline">{{ t('callback.formEyebrow') }}</p>
               <h2 class="text-h5 font-weight-bold">{{ t('callback.formTitle') }}</h2>
               <p class="text-body-2 text-medium-emphasis">
                 {{ t('callback.formBody') }}
               </p>
             </div>
 
-            <v-alert
-              v-if="submitError"
-              class="mb-6"
-              type="error"
-              variant="tonal"
-              :title="t('callback.submitFailed')"
-              :text="submitError"
-            />
+            <v-alert v-if="submitError" class="mb-6" type="error" variant="tonal" :title="t('callback.submitFailed')"
+              :text="submitError" />
 
-            <v-alert
-              v-if="submitSuccess"
-              class="mb-6"
-              type="success"
-              variant="tonal"
-              :title="t('callback.submitStored')"
-              :text="submitSuccessBody"
-            />
+            <v-alert v-if="submitSuccess" class="mb-6" type="success" variant="tonal"
+              :title="t('callback.submitStored')" :text="submitSuccessBody" />
 
             <v-form @submit.prevent="handleSubmit">
               <div class="section-grid mb-8">
                 <div class="section-heading">
-                  <p class="text-overline">{{ t('callback.sections.customerStatus.eyebrow') }}</p>
+                  <p class="overline">{{ t('callback.sections.customerStatus.eyebrow') }}</p>
                   <h3 class="text-h6">{{ t('callback.sections.customerStatus.title') }}</h3>
                 </div>
 
-                <v-radio-group
-                  v-model="form.isExistingCustomer"
-                  color="primary"
-                  hide-details
-                  inline
-                  :label="t('callback.sections.customerStatus.label')"
-                >
+                <v-radio-group v-model="form.isExistingCustomer" color="primary" hide-details inline
+                  :label="t('callback.sections.customerStatus.label')">
                   <v-radio :value="true" :label="t('callback.sections.customerStatus.yes')" />
                   <v-radio :value="false" :label="t('callback.sections.customerStatus.no')" />
                 </v-radio-group>
 
-                <v-text-field
-                  v-if="form.isExistingCustomer"
-                  v-model="form.customerNumber"
+                <v-text-field v-if="form.isExistingCustomer" v-model="form.customerNumber"
                   :label="t('callback.sections.customerStatus.customerNumber')"
                   :placeholder="t('callback.sections.customerStatus.customerNumberPlaceholder')"
-                  :error-messages="errors.customerNumber"
-                  required
-                />
+                  :error-messages="errors.customerNumber" required />
               </div>
 
               <div v-if="!form.isExistingCustomer" class="section-grid mb-8">
                 <div class="section-heading">
-                  <p class="text-overline">{{ t('callback.sections.personalDetails.eyebrow') }}</p>
+                  <p class="overline">{{ t('callback.sections.personalDetails.eyebrow') }}</p>
                   <h3 class="text-h6">{{ t('callback.sections.personalDetails.title') }}</h3>
                 </div>
 
                 <v-row>
                   <v-col cols="12" md="6">
-                    <v-text-field
-                      v-model="form.firstName"
-                      :label="t('callback.sections.personalDetails.firstName')"
-                      :error-messages="errors.firstName"
-                      required
-                    />
+                    <v-text-field v-model="form.firstName" :label="t('callback.sections.personalDetails.firstName')"
+                      :error-messages="errors.firstName" required />
                   </v-col>
                   <v-col cols="12" md="6">
-                    <v-text-field
-                      v-model="form.lastName"
-                      :label="t('callback.sections.personalDetails.lastName')"
-                      :error-messages="errors.lastName"
-                      required
-                    />
+                    <v-text-field v-model="form.lastName" :label="t('callback.sections.personalDetails.lastName')"
+                      :error-messages="errors.lastName" required />
                   </v-col>
                   <v-col cols="12" md="4">
-                    <v-text-field
-                      v-model="form.postalCode"
-                      :label="t('callback.sections.personalDetails.postalCode')"
-                      maxlength="5"
-                      :error-messages="errors.postalCode"
-                      required
-                    />
+                    <v-text-field v-model="form.postalCode" :label="t('callback.sections.personalDetails.postalCode')"
+                      maxlength="5" :error-messages="errors.postalCode" required />
                   </v-col>
                   <v-col cols="12" md="8">
-                    <v-text-field
-                      v-model="form.city"
-                      :label="t('callback.sections.personalDetails.city')"
-                      :error-messages="errors.city"
-                      required
-                    />
+                    <v-text-field v-model="form.city" :label="t('callback.sections.personalDetails.city')"
+                      :error-messages="errors.city" required />
                   </v-col>
                   <v-col cols="12" md="6">
-                    <v-text-field
-                      v-model="form.profession"
-                      :label="t('callback.sections.personalDetails.profession')"
-                      :error-messages="errors.profession"
-                      required
-                    />
+                    <v-text-field v-model="form.profession" :label="t('callback.sections.personalDetails.profession')"
+                      :error-messages="errors.profession" required />
                   </v-col>
                   <v-col cols="12" md="6">
-                    <v-text-field
-                      v-model="form.employer"
-                      :label="t('callback.sections.personalDetails.employer')"
-                      :error-messages="errors.employer"
-                      required
-                    />
+                    <v-text-field v-model="form.employer" :label="t('callback.sections.personalDetails.employer')"
+                      :error-messages="errors.employer" required />
                   </v-col>
                 </v-row>
               </div>
 
               <div class="section-grid mb-8">
                 <div class="section-heading">
-                  <p class="text-overline">{{ t('callback.sections.contact.eyebrow') }}</p>
+                  <p class="overline">{{ t('callback.sections.contact.eyebrow') }}</p>
                   <h3 class="text-h6">{{ t('callback.sections.contact.title') }}</h3>
                 </div>
 
                 <v-row>
                   <v-col cols="12" md="6">
-                    <v-text-field
-                      v-model="form.email"
-                      :label="t('callback.sections.contact.email')"
-                      type="email"
-                      :error-messages="errors.email"
-                      required
-                    />
+                    <v-text-field v-model="form.email" :label="t('callback.sections.contact.email')" type="email"
+                      :error-messages="errors.email" required />
                   </v-col>
                   <v-col cols="12" md="6">
-                    <v-select
-                      v-model="form.preferredContactTime"
-                      :items="contactTimeOptions"
-                      item-title="label"
-                      item-value="value"
-                      :label="t('callback.sections.contact.preferredContactTime')"
-                      :error-messages="errors.preferredContactTime"
-                      required
-                    />
+                    <v-select v-model="form.preferredContactTime" :items="contactTimeOptions" item-title="label"
+                      item-value="value" :label="t('callback.sections.contact.preferredContactTime')"
+                      :error-messages="errors.preferredContactTime" required />
                   </v-col>
                   <v-col cols="12">
-                    <v-select
-                      v-model="form.insuranceCategories"
-                      :items="insuranceCategoryOptions"
-                      chips
-                      closable-chips
-                      item-title="label"
-                      item-value="value"
-                      :label="t('callback.sections.contact.insuranceCategories')"
-                      multiple
-                      :error-messages="errors.insuranceCategories"
-                      required
-                    />
+                    <v-select v-model="form.insuranceCategories" :items="insuranceCategoryOptions" chips closable-chips
+                      item-title="label" item-value="value" :label="t('callback.sections.contact.insuranceCategories')"
+                      multiple :error-messages="errors.insuranceCategories" required />
                   </v-col>
                   <v-col cols="12">
-                    <v-textarea
-                      v-model="form.comment"
-                      auto-grow
-                      counter="2000"
+                    <v-textarea v-model="form.comment" auto-grow counter="2000"
                       :label="t('callback.sections.contact.comment')"
-                      :placeholder="t('callback.sections.contact.commentPlaceholder')"
-                      :error-messages="errors.comment"
-                      rows="4"
-                    />
+                      :placeholder="t('callback.sections.contact.commentPlaceholder')" :error-messages="errors.comment"
+                      rows="4" />
                   </v-col>
                 </v-row>
               </div>
 
               <div class="section-grid">
                 <div class="section-heading">
-                  <p class="text-overline">{{ t('callback.sections.privacy.eyebrow') }}</p>
+                  <p class="overline">{{ t('callback.sections.privacy.eyebrow') }}</p>
                   <h3 class="text-h6">{{ t('callback.sections.privacy.title') }}</h3>
                 </div>
 
-                <v-checkbox
-                  v-model="form.acceptPrivacyPolicy"
-                  color="primary"
-                  :error-messages="errors.acceptPrivacyPolicy"
-                >
+                <v-checkbox v-model="form.acceptPrivacyPolicy" color="primary"
+                  :error-messages="errors.acceptPrivacyPolicy">
                   <template #label>
                     {{ t('callback.sections.privacy.checkbox') }}
                   </template>
@@ -226,12 +152,7 @@
                 </p>
                 <div class="d-flex ga-3">
                   <v-btn variant="text" @click="resetForm">{{ t('callback.reset') }}</v-btn>
-                  <v-btn
-                    color="primary"
-                    :disabled="!canSubmit"
-                    :loading="submitMutation.isPending.value"
-                    type="submit"
-                  >
+                  <v-btn color="primary" :disabled="!canSubmit" :loading="submitMutation.isPending.value" type="submit">
                     {{ t('callback.submit') }}
                   </v-btn>
                 </div>
@@ -245,7 +166,7 @@
         <div class="d-flex flex-column ga-4 sticky-col">
           <v-card class="side-card" elevation="0">
             <v-card-text class="pa-6">
-              <p class="text-overline mb-2">{{ t('callback.sidebar.rulesTitle') }}</p>
+              <p class="overline mb-2">{{ t('callback.sidebar.rulesTitle') }}</p>
               <ul class="side-list">
                 <li>{{ t('callback.sidebar.rules.one') }}</li>
                 <li>{{ t('callback.sidebar.rules.two') }}</li>
@@ -257,7 +178,7 @@
 
           <v-card class="side-card" elevation="0">
             <v-card-text class="pa-6">
-              <p class="text-overline mb-2">{{ t('callback.sidebar.storageTitle') }}</p>
+              <p class="overline mb-2">{{ t('callback.sidebar.storageTitle') }}</p>
               <p class="text-body-2 mb-0">
                 {{ t('callback.sidebar.storageBody') }}
               </p>

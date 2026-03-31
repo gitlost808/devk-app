@@ -1,7 +1,7 @@
 <template>
   <section class="overview d-flex flex-column ga-6">
     <div class="overview-hero">
-      <p class="text-overline mb-2 text-white">{{ t('overview.eyebrow') }}</p>
+      <p class="overline mb-2 text-white">{{ t('overview.eyebrow') }}</p>
       <h1 class="text-h3 font-weight-bold text-white">{{ t('overview.title') }}</h1>
       <p class="text-body-1 text-blue-grey-lighten-4 mt-3">
         {{ t('overview.body') }}
@@ -10,12 +10,7 @@
         <v-btn color="white" to="/callback-request" variant="flat">
           {{ t('overview.openForm') }}
         </v-btn>
-        <v-btn
-          class="text-white"
-          href="http://localhost:3002/docs"
-          target="_blank"
-          variant="outlined"
-        >
+        <v-btn class="text-white" href="http://localhost:3002/docs" target="_blank" variant="outlined">
           {{ t('overview.openDocs') }}
         </v-btn>
       </div>
@@ -25,7 +20,7 @@
       <v-col v-for="item in highlights" :key="item.title" cols="12" md="4">
         <v-card class="overview-card" elevation="0">
           <v-card-text class="pa-6">
-            <p class="text-overline mb-2">{{ item.kicker }}</p>
+            <p class="overline mb-2">{{ item.kicker }}</p>
             <h2 class="text-h6 mb-2">{{ item.title }}</h2>
             <p class="text-body-2 text-medium-emphasis mb-0">{{ item.body }}</p>
           </v-card-text>
