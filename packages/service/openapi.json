@@ -16,645 +16,45 @@
         ]
       }
     },
-    "/api/dashboard/summary": {
-      "get": {
-        "operationId": "DashboardController_getSummary",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "description": ""
-          }
-        },
-        "summary": "Return template dashboard summary data",
-        "tags": [
-          "dashboard"
-        ]
-      }
-    },
-    "/api/tags": {
-      "get": {
-        "operationId": "TagsController_findAll",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "description": ""
-          }
-        },
-        "summary": "List tags",
-        "tags": [
-          "tags"
-        ]
-      },
+    "/api/callback-requests": {
       "post": {
-        "operationId": "TagsController_create",
-        "parameters": [],
+        "operationId": "CallbackRequestsController_create",
+        "parameters": [
+          {
+            "name": "Accept-Language",
+            "in": "header",
+            "description": "Preferred locale for generated storage output, e.g. de or en.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
         "requestBody": {
           "required": true,
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/CreateTagDto"
+                "$ref": "#/components/schemas/CreateCallbackRequestDto"
               }
             }
           }
         },
         "responses": {
           "201": {
-            "description": ""
-          }
-        },
-        "summary": "Create a tag",
-        "tags": [
-          "tags"
-        ]
-      }
-    },
-    "/api/tags/{id}": {
-      "get": {
-        "operationId": "TagsController_findOne",
-        "parameters": [
-          {
-            "name": "id",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "number"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": ""
-          }
-        },
-        "summary": "Get a tag by ID",
-        "tags": [
-          "tags"
-        ]
-      },
-      "patch": {
-        "operationId": "TagsController_update",
-        "parameters": [
-          {
-            "name": "id",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "number"
-            }
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/UpdateTagDto"
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CallbackRequestReceiptDto"
+                }
               }
             }
           }
         },
-        "responses": {
-          "200": {
-            "description": ""
-          }
-        },
-        "summary": "Update a tag",
+        "summary": "Store a callback request as an HTML file",
         "tags": [
-          "tags"
-        ]
-      },
-      "delete": {
-        "operationId": "TagsController_remove",
-        "parameters": [
-          {
-            "name": "id",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "number"
-            }
-          }
-        ],
-        "responses": {
-          "204": {
-            "description": ""
-          }
-        },
-        "summary": "Delete a tag",
-        "tags": [
-          "tags"
-        ]
-      }
-    },
-    "/api/tags/{id}/projects": {
-      "get": {
-        "operationId": "TagsController_findProjects",
-        "parameters": [
-          {
-            "name": "id",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "number"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": ""
-          }
-        },
-        "summary": "List projects belonging to a tag",
-        "tags": [
-          "tags"
-        ]
-      }
-    },
-    "/api/projects": {
-      "get": {
-        "operationId": "ProjectsController_findAll",
-        "parameters": [
-          {
-            "name": "status",
-            "required": false,
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "enum": [
-                "PLANNING",
-                "ACTIVE",
-                "ARCHIVED"
-              ]
-            }
-          },
-          {
-            "name": "tagId",
-            "required": false,
-            "in": "query",
-            "schema": {
-              "example": 1,
-              "type": "number"
-            }
-          },
-          {
-            "name": "search",
-            "required": false,
-            "in": "query",
-            "schema": {
-              "example": "website",
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": ""
-          }
-        },
-        "summary": "List projects",
-        "tags": [
-          "projects"
-        ]
-      },
-      "post": {
-        "operationId": "ProjectsController_create",
-        "parameters": [],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/CreateProjectDto"
-              }
-            }
-          }
-        },
-        "responses": {
-          "201": {
-            "description": ""
-          }
-        },
-        "summary": "Create a project",
-        "tags": [
-          "projects"
-        ]
-      }
-    },
-    "/api/projects/{id}": {
-      "get": {
-        "operationId": "ProjectsController_findOne",
-        "parameters": [
-          {
-            "name": "id",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "number"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": ""
-          }
-        },
-        "summary": "Get a project by ID",
-        "tags": [
-          "projects"
-        ]
-      },
-      "patch": {
-        "operationId": "ProjectsController_update",
-        "parameters": [
-          {
-            "name": "id",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "number"
-            }
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/UpdateProjectDto"
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": ""
-          }
-        },
-        "summary": "Update a project",
-        "tags": [
-          "projects"
-        ]
-      },
-      "delete": {
-        "operationId": "ProjectsController_remove",
-        "parameters": [
-          {
-            "name": "id",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "number"
-            }
-          }
-        ],
-        "responses": {
-          "204": {
-            "description": ""
-          }
-        },
-        "summary": "Delete a project",
-        "tags": [
-          "projects"
-        ]
-      }
-    },
-    "/api/projects/{id}/tasks": {
-      "get": {
-        "operationId": "ProjectsController_findTasks",
-        "parameters": [
-          {
-            "name": "id",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "number"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": ""
-          }
-        },
-        "summary": "List tasks belonging to a project",
-        "tags": [
-          "projects"
-        ]
-      }
-    },
-    "/api/tasks": {
-      "get": {
-        "operationId": "TasksController_findAll",
-        "parameters": [
-          {
-            "name": "projectId",
-            "required": false,
-            "in": "query",
-            "schema": {
-              "example": 1,
-              "type": "number"
-            }
-          },
-          {
-            "name": "status",
-            "required": false,
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "enum": [
-                "TODO",
-                "IN_PROGRESS",
-                "BLOCKED",
-                "DONE"
-              ]
-            }
-          },
-          {
-            "name": "priority",
-            "required": false,
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "enum": [
-                "LOW",
-                "MEDIUM",
-                "HIGH"
-              ]
-            }
-          },
-          {
-            "name": "search",
-            "required": false,
-            "in": "query",
-            "schema": {
-              "example": "dashboard",
-              "type": "string"
-            }
-          },
-          {
-            "name": "overdue",
-            "required": false,
-            "in": "query",
-            "schema": {
-              "example": false,
-              "type": "boolean"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": ""
-          }
-        },
-        "summary": "List tasks",
-        "tags": [
-          "tasks"
-        ]
-      },
-      "post": {
-        "operationId": "TasksController_create",
-        "parameters": [],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/CreateTaskDto"
-              }
-            }
-          }
-        },
-        "responses": {
-          "201": {
-            "description": ""
-          }
-        },
-        "summary": "Create a task",
-        "tags": [
-          "tasks"
-        ]
-      }
-    },
-    "/api/tasks/{id}": {
-      "get": {
-        "operationId": "TasksController_findOne",
-        "parameters": [
-          {
-            "name": "id",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "number"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": ""
-          }
-        },
-        "summary": "Get a task by ID",
-        "tags": [
-          "tasks"
-        ]
-      },
-      "patch": {
-        "operationId": "TasksController_update",
-        "parameters": [
-          {
-            "name": "id",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "number"
-            }
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/UpdateTaskDto"
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": ""
-          }
-        },
-        "summary": "Update a task",
-        "tags": [
-          "tasks"
-        ]
-      },
-      "delete": {
-        "operationId": "TasksController_remove",
-        "parameters": [
-          {
-            "name": "id",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "number"
-            }
-          }
-        ],
-        "responses": {
-          "204": {
-            "description": ""
-          }
-        },
-        "summary": "Delete a task",
-        "tags": [
-          "tasks"
-        ]
-      }
-    },
-    "/api/notes": {
-      "get": {
-        "operationId": "NotesController_findAll",
-        "parameters": [
-          {
-            "name": "from",
-            "required": false,
-            "in": "query",
-            "schema": {
-              "example": "2026-03-01T00:00:00.000Z",
-              "type": "string"
-            }
-          },
-          {
-            "name": "to",
-            "required": false,
-            "in": "query",
-            "schema": {
-              "example": "2026-03-31T23:59:59.999Z",
-              "type": "string"
-            }
-          },
-          {
-            "name": "pinned",
-            "required": false,
-            "in": "query",
-            "schema": {
-              "example": true,
-              "type": "boolean"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": ""
-          }
-        },
-        "summary": "List notes with optional timestamp and pinned filters",
-        "tags": [
-          "notes"
-        ]
-      },
-      "post": {
-        "operationId": "NotesController_create",
-        "parameters": [],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/CreateNoteDto"
-              }
-            }
-          }
-        },
-        "responses": {
-          "201": {
-            "description": ""
-          }
-        },
-        "summary": "Create a note",
-        "tags": [
-          "notes"
-        ]
-      }
-    },
-    "/api/notes/{id}": {
-      "get": {
-        "operationId": "NotesController_findOne",
-        "parameters": [
-          {
-            "name": "id",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "number"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": ""
-          }
-        },
-        "summary": "Get a note by ID",
-        "tags": [
-          "notes"
-        ]
-      },
-      "patch": {
-        "operationId": "NotesController_update",
-        "parameters": [
-          {
-            "name": "id",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "number"
-            }
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/UpdateNoteDto"
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": ""
-          }
-        },
-        "summary": "Update a note",
-        "tags": [
-          "notes"
-        ]
-      },
-      "delete": {
-        "operationId": "NotesController_remove",
-        "parameters": [
-          {
-            "name": "id",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "number"
-            }
-          }
-        ],
-        "responses": {
-          "204": {
-            "description": ""
-          }
-        },
-        "summary": "Delete a note",
-        "tags": [
-          "notes"
+          "callback-requests"
         ]
       }
     }
@@ -676,225 +76,112 @@
       }
     },
     "schemas": {
-      "CreateTagDto": {
+      "CreateCallbackRequestDto": {
         "type": "object",
         "properties": {
-          "name": {
-            "type": "string",
-            "example": "Operations"
-          },
-          "color": {
-            "type": "string",
-            "example": "#2563eb"
-          }
-        },
-        "required": [
-          "name"
-        ]
-      },
-      "UpdateTagDto": {
-        "type": "object",
-        "properties": {
-          "name": {
-            "type": "string",
-            "example": "Operations"
-          },
-          "color": {
-            "type": "string",
-            "example": "#2563eb"
-          }
-        }
-      },
-      "CreateProjectDto": {
-        "type": "object",
-        "properties": {
-          "name": {
-            "type": "string",
-            "example": "Marketing Website Refresh"
-          },
-          "description": {
-            "type": "string",
-            "example": "Refresh the public landing pages and design tokens."
-          },
-          "status": {
-            "type": "string",
-            "enum": [
-              "PLANNING",
-              "ACTIVE",
-              "ARCHIVED"
-            ],
-            "example": "ACTIVE"
-          },
-          "tagId": {
-            "type": "number",
-            "example": 1
-          }
-        },
-        "required": [
-          "name"
-        ]
-      },
-      "UpdateProjectDto": {
-        "type": "object",
-        "properties": {
-          "name": {
-            "type": "string",
-            "example": "Marketing Website Refresh"
-          },
-          "description": {
-            "type": "string",
-            "example": "Refresh the public landing pages and design tokens."
-          },
-          "status": {
-            "type": "string",
-            "enum": [
-              "PLANNING",
-              "ACTIVE",
-              "ARCHIVED"
-            ],
-            "example": "ACTIVE"
-          },
-          "tagId": {
-            "type": "number",
-            "example": 1
-          }
-        }
-      },
-      "CreateTaskDto": {
-        "type": "object",
-        "properties": {
-          "title": {
-            "type": "string",
-            "example": "Set up the production monitoring dashboard"
-          },
-          "description": {
-            "type": "string",
-            "example": "Create Sentry, uptime, and deployment monitors."
-          },
-          "status": {
-            "type": "string",
-            "enum": [
-              "TODO",
-              "IN_PROGRESS",
-              "BLOCKED",
-              "DONE"
-            ],
-            "example": "TODO"
-          },
-          "priority": {
-            "type": "string",
-            "enum": [
-              "LOW",
-              "MEDIUM",
-              "HIGH"
-            ],
-            "example": "MEDIUM"
-          },
-          "dueDate": {
-            "type": "string",
-            "example": "2026-04-15T09:00:00.000Z"
-          },
-          "completedAt": {
-            "type": "string",
-            "example": "2026-04-20T12:00:00.000Z"
-          },
-          "projectId": {
-            "type": "number",
-            "example": 1
-          }
-        },
-        "required": [
-          "title"
-        ]
-      },
-      "UpdateTaskDto": {
-        "type": "object",
-        "properties": {
-          "title": {
-            "type": "string",
-            "example": "Set up the production monitoring dashboard"
-          },
-          "description": {
-            "type": "string",
-            "example": "Create Sentry, uptime, and deployment monitors."
-          },
-          "status": {
-            "type": "string",
-            "enum": [
-              "TODO",
-              "IN_PROGRESS",
-              "BLOCKED",
-              "DONE"
-            ],
-            "example": "TODO"
-          },
-          "priority": {
-            "type": "string",
-            "enum": [
-              "LOW",
-              "MEDIUM",
-              "HIGH"
-            ],
-            "example": "MEDIUM"
-          },
-          "dueDate": {
-            "type": "string",
-            "example": "2026-04-15T09:00:00.000Z"
-          },
-          "completedAt": {
-            "type": "string",
-            "example": "2026-04-20T12:00:00.000Z"
-          },
-          "projectId": {
-            "type": "number",
-            "example": 1
-          }
-        }
-      },
-      "CreateNoteDto": {
-        "type": "object",
-        "properties": {
-          "title": {
-            "type": "string",
-            "example": "Launch retrospective"
-          },
-          "text": {
-            "type": "string",
-            "example": "Capture lessons learned and the next rollout checklist."
-          },
-          "timestamp": {
-            "type": "string",
-            "example": "2026-03-05T12:00:00.000Z"
-          },
-          "pinned": {
+          "isExistingCustomer": {
             "type": "boolean",
             "example": false
+          },
+          "customerNumber": {
+            "type": "string",
+            "example": "47110815"
+          },
+          "firstName": {
+            "type": "string",
+            "example": "Anna"
+          },
+          "lastName": {
+            "type": "string",
+            "example": "Schmidt"
+          },
+          "postalCode": {
+            "type": "string",
+            "example": "50667"
+          },
+          "city": {
+            "type": "string",
+            "example": "Cologne"
+          },
+          "profession": {
+            "type": "string",
+            "example": "Engineer"
+          },
+          "employer": {
+            "type": "string",
+            "example": "DEVK Versicherungen"
+          },
+          "email": {
+            "type": "string",
+            "example": "anna.schmidt@example.com"
+          },
+          "preferredContactTime": {
+            "type": "string",
+            "enum": [
+              "MORNING",
+              "MIDDAY",
+              "AFTERNOON",
+              "EVENING",
+              "FLEXIBLE"
+            ],
+            "example": "AFTERNOON"
+          },
+          "insuranceCategories": {
+            "type": "array",
+            "example": [
+              "CAR",
+              "LIABILITY"
+            ],
+            "items": {
+              "type": "string",
+              "enum": [
+                "CAR",
+                "HOME",
+                "LIABILITY",
+                "HEALTH",
+                "LEGAL",
+                "LIFE"
+              ]
+            }
+          },
+          "comment": {
+            "type": "string",
+            "example": "Please call after 17:00."
+          },
+          "acceptPrivacyPolicy": {
+            "type": "boolean",
+            "example": true
           }
         },
         "required": [
-          "text"
+          "isExistingCustomer",
+          "email",
+          "preferredContactTime",
+          "insuranceCategories",
+          "acceptPrivacyPolicy"
         ]
       },
-      "UpdateNoteDto": {
+      "CallbackRequestReceiptDto": {
         "type": "object",
         "properties": {
-          "title": {
+          "message": {
             "type": "string",
-            "example": "Launch retrospective"
+            "example": "Callback request stored successfully."
           },
-          "text": {
+          "fileName": {
             "type": "string",
-            "example": "Capture lessons learned and the next rollout checklist."
+            "example": "callback-request-2026-03-29T11-10-33-120Z-ab12cd.html"
           },
-          "timestamp": {
+          "storedAt": {
             "type": "string",
-            "example": "2026-03-05T12:00:00.000Z"
-          },
-          "pinned": {
-            "type": "boolean",
-            "example": false
+            "example": "2026-03-29T11:10:33.120Z"
           }
-        }
+        },
+        "required": [
+          "message",
+          "fileName",
+          "storedAt"
+        ]
       }
     }
   }

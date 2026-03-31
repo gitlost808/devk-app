@@ -11,24 +11,10 @@ export {}
 /* prettier-ignore */
 declare module 'vue' {
   export interface GlobalComponents {
-    CardGrid: typeof import('./components/CardGrid/CardGrid.vue')['default']
-    CardGridButtons: typeof import('./components/CardGrid/CardGridButtons.vue')['default']
     LayoutDefault: typeof import('./components/Layout/LayoutDefault.vue')['default']
     NavBar: typeof import('./components/Nav/NavBar.vue')['default']
     NavItem: typeof import('./components/Nav/NavItem.vue')['default']
-    NoteDialog: typeof import('./components/Note/NoteDialog.vue')['default']
-    ProjectCard: typeof import('./components/Project/ProjectCard.vue')['default']
-    ProjectDialog: typeof import('./components/Project/ProjectDialog.vue')['default']
-    ProjectSelect: typeof import('./components/Project/ProjectSelect.vue')['default']
     RouterLink: typeof import('vue-router')['RouterLink']
     RouterView: typeof import('vue-router')['RouterView']
-    TagCard: typeof import('./components/Tag/TagCard.vue')['default']
-    TagDialog: typeof import('./components/Tag/TagDialog.vue')['default']
-    TagSelect: typeof import('./components/Tag/TagSelect.vue')['default']
-    TaskDialog: typeof import('./components/Task/TaskDialog.vue')['default']
-    UtilDateFormat: typeof import('./components/Util/UtilDateFormat.vue')['default']
-    UtilDeleteButton: typeof import('./components/Util/UtilDeleteButton.vue')['default']
-    UtilEditOrCreateButton: typeof import('./components/Util/UtilEditOrCreateButton.vue')['default']
-    UtilSelect: typeof import('./components/Util/UtilSelect.vue')['default']
   }
 }

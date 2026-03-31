@@ -21,310 +21,70 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/dashboard/summary": {
+    "/api/callback-requests": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        /** Return template dashboard summary data */
-        get: operations["DashboardController_getSummary"];
+        get?: never;
         put?: never;
-        post?: never;
+        /** Store a callback request as an HTML file */
+        post: operations["CallbackRequestsController_create"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
-        trace?: never;
-    };
-    "/api/tags": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** List tags */
-        get: operations["TagsController_findAll"];
-        put?: never;
-        /** Create a tag */
-        post: operations["TagsController_create"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/tags/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Get a tag by ID */
-        get: operations["TagsController_findOne"];
-        put?: never;
-        post?: never;
-        /** Delete a tag */
-        delete: operations["TagsController_remove"];
-        options?: never;
-        head?: never;
-        /** Update a tag */
-        patch: operations["TagsController_update"];
-        trace?: never;
-    };
-    "/api/tags/{id}/projects": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** List projects belonging to a tag */
-        get: operations["TagsController_findProjects"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/projects": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** List projects */
-        get: operations["ProjectsController_findAll"];
-        put?: never;
-        /** Create a project */
-        post: operations["ProjectsController_create"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/projects/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Get a project by ID */
-        get: operations["ProjectsController_findOne"];
-        put?: never;
-        post?: never;
-        /** Delete a project */
-        delete: operations["ProjectsController_remove"];
-        options?: never;
-        head?: never;
-        /** Update a project */
-        patch: operations["ProjectsController_update"];
-        trace?: never;
-    };
-    "/api/projects/{id}/tasks": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** List tasks belonging to a project */
-        get: operations["ProjectsController_findTasks"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/tasks": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** List tasks */
-        get: operations["TasksController_findAll"];
-        put?: never;
-        /** Create a task */
-        post: operations["TasksController_create"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/tasks/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Get a task by ID */
-        get: operations["TasksController_findOne"];
-        put?: never;
-        post?: never;
-        /** Delete a task */
-        delete: operations["TasksController_remove"];
-        options?: never;
-        head?: never;
-        /** Update a task */
-        patch: operations["TasksController_update"];
-        trace?: never;
-    };
-    "/api/notes": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** List notes with optional timestamp and pinned filters */
-        get: operations["NotesController_findAll"];
-        put?: never;
-        /** Create a note */
-        post: operations["NotesController_create"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/notes/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Get a note by ID */
-        get: operations["NotesController_findOne"];
-        put?: never;
-        post?: never;
-        /** Delete a note */
-        delete: operations["NotesController_remove"];
-        options?: never;
-        head?: never;
-        /** Update a note */
-        patch: operations["NotesController_update"];
         trace?: never;
     };
 }
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
-        CreateTagDto: {
-            /** @example Operations */
-            name: string;
-            /** @example #2563eb */
-            color?: string;
-        };
-        UpdateTagDto: {
-            /** @example Operations */
-            name?: string;
-            /** @example #2563eb */
-            color?: string;
-        };
-        CreateProjectDto: {
-            /** @example Marketing Website Refresh */
-            name: string;
-            /** @example Refresh the public landing pages and design tokens. */
-            description?: string;
-            /**
-             * @example ACTIVE
-             * @enum {string}
-             */
-            status?: "PLANNING" | "ACTIVE" | "ARCHIVED";
-            /** @example 1 */
-            tagId?: number;
-        };
-        UpdateProjectDto: {
-            /** @example Marketing Website Refresh */
-            name?: string;
-            /** @example Refresh the public landing pages and design tokens. */
-            description?: string;
-            /**
-             * @example ACTIVE
-             * @enum {string}
-             */
-            status?: "PLANNING" | "ACTIVE" | "ARCHIVED";
-            /** @example 1 */
-            tagId?: number;
-        };
-        CreateTaskDto: {
-            /** @example Set up the production monitoring dashboard */
-            title: string;
-            /** @example Create Sentry, uptime, and deployment monitors. */
-            description?: string;
-            /**
-             * @example TODO
-             * @enum {string}
-             */
-            status?: "TODO" | "IN_PROGRESS" | "BLOCKED" | "DONE";
-            /**
-             * @example MEDIUM
-             * @enum {string}
-             */
-            priority?: "LOW" | "MEDIUM" | "HIGH";
-            /** @example 2026-04-15T09:00:00.000Z */
-            dueDate?: string;
-            /** @example 2026-04-20T12:00:00.000Z */
-            completedAt?: string;
-            /** @example 1 */
-            projectId?: number;
-        };
-        UpdateTaskDto: {
-            /** @example Set up the production monitoring dashboard */
-            title?: string;
-            /** @example Create Sentry, uptime, and deployment monitors. */
-            description?: string;
-            /**
-             * @example TODO
-             * @enum {string}
-             */
-            status?: "TODO" | "IN_PROGRESS" | "BLOCKED" | "DONE";
-            /**
-             * @example MEDIUM
-             * @enum {string}
-             */
-            priority?: "LOW" | "MEDIUM" | "HIGH";
-            /** @example 2026-04-15T09:00:00.000Z */
-            dueDate?: string;
-            /** @example 2026-04-20T12:00:00.000Z */
-            completedAt?: string;
-            /** @example 1 */
-            projectId?: number;
-        };
-        CreateNoteDto: {
-            /** @example Launch retrospective */
-            title?: string;
-            /** @example Capture lessons learned and the next rollout checklist. */
-            text: string;
-            /** @example 2026-03-05T12:00:00.000Z */
-            timestamp?: string;
+        CreateCallbackRequestDto: {
             /** @example false */
-            pinned?: boolean;
+            isExistingCustomer: boolean;
+            /** @example 47110815 */
+            customerNumber?: string;
+            /** @example Anna */
+            firstName?: string;
+            /** @example Schmidt */
+            lastName?: string;
+            /** @example 50667 */
+            postalCode?: string;
+            /** @example Cologne */
+            city?: string;
+            /** @example Engineer */
+            profession?: string;
+            /** @example DEVK Versicherungen */
+            employer?: string;
+            /** @example anna.schmidt@example.com */
+            email: string;
+            /**
+             * @example AFTERNOON
+             * @enum {string}
+             */
+            preferredContactTime: "MORNING" | "MIDDAY" | "AFTERNOON" | "EVENING" | "FLEXIBLE";
+            /**
+             * @example [
+             *       "CAR",
+             *       "LIABILITY"
+             *     ]
+             */
+            insuranceCategories: ("CAR" | "HOME" | "LIABILITY" | "HEALTH" | "LEGAL" | "LIFE")[];
+            /** @example Please call after 17:00. */
+            comment?: string;
+            /** @example true */
+            acceptPrivacyPolicy: boolean;
         };
-        UpdateNoteDto: {
-            /** @example Launch retrospective */
-            title?: string;
-            /** @example Capture lessons learned and the next rollout checklist. */
-            text?: string;
-            /** @example 2026-03-05T12:00:00.000Z */
-            timestamp?: string;
-            /** @example false */
-            pinned?: boolean;
+        CallbackRequestReceiptDto: {
+            /** @example Callback request stored successfully. */
+            message: string;
+            /** @example callback-request-2026-03-29T11-10-33-120Z-ab12cd.html */
+            fileName: string;
+            /** @example 2026-03-29T11:10:33.120Z */
+            storedAt: string;
         };
     };
     responses: never;
@@ -352,50 +112,19 @@ export interface operations {
             };
         };
     };
-    DashboardController_getSummary: {
+    CallbackRequestsController_create: {
         parameters: {
             query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
+            header?: {
+                /** @description Preferred locale for generated storage output, e.g. de or en. */
+                "Accept-Language"?: string;
             };
-        };
-    };
-    TagsController_findAll: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    TagsController_create: {
-        parameters: {
-            query?: never;
-            header?: never;
             path?: never;
             cookie?: never;
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["CreateTagDto"];
+                "application/json": components["schemas"]["CreateCallbackRequestDto"];
             };
         };
         responses: {
@@ -403,417 +132,9 @@ export interface operations {
                 headers: {
                     [name: string]: unknown;
                 };
-                content?: never;
-            };
-        };
-    };
-    TagsController_findOne: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
+                content: {
+                    "application/json": components["schemas"]["CallbackRequestReceiptDto"];
                 };
-                content?: never;
-            };
-        };
-    };
-    TagsController_remove: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            204: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    TagsController_update: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["UpdateTagDto"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    TagsController_findProjects: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    ProjectsController_findAll: {
-        parameters: {
-            query?: {
-                status?: "PLANNING" | "ACTIVE" | "ARCHIVED";
-                tagId?: number;
-                search?: string;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    ProjectsController_create: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["CreateProjectDto"];
-            };
-        };
-        responses: {
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    ProjectsController_findOne: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    ProjectsController_remove: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            204: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    ProjectsController_update: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["UpdateProjectDto"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    ProjectsController_findTasks: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    TasksController_findAll: {
-        parameters: {
-            query?: {
-                projectId?: number;
-                status?: "TODO" | "IN_PROGRESS" | "BLOCKED" | "DONE";
-                priority?: "LOW" | "MEDIUM" | "HIGH";
-                search?: string;
-                overdue?: boolean;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    TasksController_create: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["CreateTaskDto"];
-            };
-        };
-        responses: {
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    TasksController_findOne: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    TasksController_remove: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            204: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    TasksController_update: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["UpdateTaskDto"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    NotesController_findAll: {
-        parameters: {
-            query?: {
-                from?: string;
-                to?: string;
-                pinned?: boolean;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    NotesController_create: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["CreateNoteDto"];
-            };
-        };
-        responses: {
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    NotesController_findOne: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    NotesController_remove: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            204: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    NotesController_update: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["UpdateNoteDto"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
             };
         };
     };

@@ -28,12 +28,7 @@ WORKDIR /home/node/monorepo/packages/service
 ARG DATABASE_URL=postgres://postgres:postgres@db:5432/postgres
 ENV DATABASE_URL=${DATABASE_URL}
 COPY --chown=node packages/service/ ./
-RUN npm run prisma:generate && npm run build
-
-FROM service-prod-deps AS service-runtime-deps
-
-COPY --from=service-builder /home/node/monorepo/node_modules/@prisma/client /home/node/monorepo/node_modules/@prisma/client
-COPY --from=service-builder /home/node/monorepo/node_modules/.prisma /home/node/monorepo/node_modules/.prisma
+RUN npm run build
 
 FROM node:lts-alpine AS service-runner
 
@@ -41,9 +36,8 @@ USER node
 WORKDIR /service
 
 COPY --from=service-deps /home/node/monorepo/packages/service/package.json ./
-COPY --from=service-runtime-deps /home/node/monorepo/node_modules/ ./node_modules/
+COPY --from=service-prod-deps /home/node/monorepo/node_modules/ ./node_modules/
 COPY --from=service-builder /home/node/monorepo/packages/service/dist ./dist
-COPY --from=service-builder /home/node/monorepo/packages/service/prisma ./prisma
 
 ENV HOST=0.0.0.0 PORT=3002
 EXPOSE ${PORT}

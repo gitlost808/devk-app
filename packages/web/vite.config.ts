@@ -12,8 +12,8 @@ export default defineConfig({
     vue(),
     vuetify({ autoImport: true }),
     AutoImport({
-      imports: ["vue", "vue-router", "pinia"],
-      dirs: ["src/stores", "src/composables"],
+      imports: ["vue", "vue-router"],
+      dirs: ["src/composables"],
       vueTemplate: true,
       dts: "src/auto-imports.d.ts",
       eslintrc: {

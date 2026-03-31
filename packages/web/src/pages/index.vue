@@ -1,69 +1,71 @@
 <template>
-  <div class="d-flex flex-column ga-6">
-    <section>
-      <p class="text-overline mb-2">Starter overview</p>
-      <h1 class="text-h4 font-weight-bold">Template dashboard</h1>
-      <p class="text-body-1 text-medium-emphasis mt-2">
-        This example app shows common patterns: relational CRUD, filtered lists,
-        optimistic invalidation via Vue Query, and a small dashboard summary endpoint.
+  <section class="overview d-flex flex-column ga-6">
+    <div class="overview-hero">
+      <p class="overline decoration-white mb-2 text-white">{{ t('overview.eyebrow') }}</p>
+      <h1 class="text-h3 font-weight-bold text-white">{{ t('overview.title') }}</h1>
+      <p class="text-body-1 text-blue-grey-lighten-4 mt-3">
+        {{ t('overview.body') }}
       </p>
-    </section>
+      <div class="d-flex flex-wrap ga-3 mt-6">
+        <v-btn color="white" to="/callback-request" variant="flat">
+          {{ t('overview.openForm') }}
+        </v-btn>
+        <v-btn class="text-white" href="http://localhost:3002/docs" target="_blank" variant="outlined">
+          {{ t('overview.openDocs') }}
+        </v-btn>
+      </div>
+    </div>
 
     <v-row>
-      <v-col v-for="metric in metrics" :key="metric.label" cols="12" sm="6" lg="2">
-        <v-card>
-          <v-card-text>
-            <p class="text-overline">{{ metric.label }}</p>
-            <p class="text-h4 font-weight-bold">{{ metric.value }}</p>
+      <v-col v-for="item in highlights" :key="item.title" cols="12" md="4">
+        <v-card class="overview-card" elevation="0">
+          <v-card-text class="pa-6">
+            <p class="overline decoration-gray-500 mb-2">{{ item.kicker }}</p>
+            <h2 class="text-h6 mb-2">{{ item.title }}</h2>
+            <p class="text-body-2 text-medium-emphasis mb-0">{{ item.body }}</p>
           </v-card-text>
         </v-card>
       </v-col>
     </v-row>
-
-    <v-card>
-      <v-card-title>Recent open tasks</v-card-title>
-      <v-divider />
-      <v-list lines="two">
-        <v-list-item v-for="task in recentTasks" :key="task.id">
-          <template #prepend>
-            <v-chip size="small" variant="tonal">{{ task.priority }}</v-chip>
-          </template>
-          <v-list-item-title>{{ task.title }}</v-list-item-title>
-          <v-list-item-subtitle>
-            {{ task.project?.name || 'No project' }}
-            <span v-if="task.dueDate">
-              • due <UtilDateFormat :date="task.dueDate" format="keyboardDateTime24h" />
-            </span>
-          </v-list-item-subtitle>
-          <template #append>
-            <v-chip size="small">{{ task.status }}</v-chip>
-          </template>
-        </v-list-item>
-        <v-list-item v-if="!recentTasks.length">
-          <v-list-item-title>No open tasks yet.</v-list-item-title>
-        </v-list-item>
-      </v-list>
-    </v-card>
-  </div>
+  </section>
 </template>
 
 <script setup lang="ts">
-import { useDashboardSummaryQuery } from '@/composables/queries/useDashboard';
+import { useI18n } from 'vue-i18n';
 
-const dashboardSummaryQuery = useDashboardSummaryQuery();
+const { t } = useI18n();
 
-const metrics = computed(() => {
-  const summary = dashboardSummaryQuery.data.value;
-
-  return [
-    { label: 'Tags', value: summary?.tagCount ?? 0 },
-    { label: 'Projects', value: summary?.projectCount ?? 0 },
-    { label: 'Tasks', value: summary?.taskCount ?? 0 },
-    { label: 'Completed', value: summary?.completedTaskCount ?? 0 },
-    { label: 'Overdue', value: summary?.overdueTaskCount ?? 0 },
-    { label: 'Notes', value: summary?.noteCount ?? 0 },
-  ];
-});
-
-const recentTasks = computed(() => dashboardSummaryQuery.data.value?.recentTasks ?? []);
+const highlights = computed(() => [
+  {
+    kicker: t('overview.cards.validation.kicker'),
+    title: t('overview.cards.validation.title'),
+    body: t('overview.cards.validation.body'),
+  },
+  {
+    kicker: t('overview.cards.persistence.kicker'),
+    title: t('overview.cards.persistence.title'),
+    body: t('overview.cards.persistence.body'),
+  },
+  {
+    kicker: t('overview.cards.contract.kicker'),
+    title: t('overview.cards.contract.title'),
+    body: t('overview.cards.contract.body'),
+  },
+]);
 </script>
+
+<style scoped>
+.overview-hero {
+  padding: 32px;
+  border-radius: 28px;
+  background:
+    radial-gradient(circle at top right, rgba(255, 255, 255, 0.22), transparent 32%),
+    linear-gradient(135deg, #0f3d73 0%, #1667a8 45%, #6fb6d9 100%);
+}
+
+.overview-card {
+  border: 1px solid rgba(15, 61, 115, 0.08);
+  border-radius: 24px;
+  background: linear-gradient(180deg, #ffffff 0%, #f9fbfd 100%);
+}
+</style>
