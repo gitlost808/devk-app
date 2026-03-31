@@ -1,101 +1,86 @@
-# App Template
+# DEVK Callback Request Prototype
 
-This branch turns the project into a reusable full-stack web app template built on:
+This repository now contains a single-purpose full-stack prototype for the DEVK online callback form.
 
-- npm workspaces
-- `packages/service`: NestJS + Fastify + Prisma backend
+- `packages/service`: NestJS + Fastify API
 - `packages/web`: Vue 3 + Vite + Vuetify frontend
-- `packages/shared-api`: generated OpenAPI types shared with the frontend
-- `docker/` and `docker-compose.yml`: local PostgreSQL, Keycloak, and helper services
+- `packages/shared-api`: generated OpenAPI types used by the frontend
 
-The template ships with a neutral example domain:
+## What The App Does
 
-- `tags`: small reference CRUD slice
-- `projects`: relation-backed records with filters
-- `tasks`: enum fields, due dates, and list filtering
-- `notes`: time-based content records
-- `dashboard`: lightweight aggregated summary endpoint
+- Collects callback requests from existing DEVK customers and new prospects
+- Applies conditional validation on both client and server
+- Requires privacy-policy acceptance before submission
+- Stores every successful submission as an HTML file on the server
+- Does not send email; another service can process the stored files later
 
-The template value is the repo shape, package boundaries, API-generation flow, frontend query layer, and local development setup.
+## Run Locally
 
-## What To Reuse
-
-- Monorepo structure with isolated backend, frontend, and generated shared types
-- Backend-first API workflow with checked-in OpenAPI output
-- Frontend API wrappers and Vue Query composables
-- Docker-backed local database and auth-adjacent development environment
-- Shared lint, test, build, and typecheck commands at the root
-
-## Quick Start
-
-### 1. Install dependencies
+1. Install dependencies:
 
 ```bash
 npm install
 ```
 
-### 2. Start local services
-
-On Linux, run this once first:
-
-```bash
-echo "UID=$UID" > .env
-```
-
-Then start the local database:
-
-```bash
-docker compose up -d db
-```
-
-Keycloak uses its own dedicated PostgreSQL service, `keycloak-db`, instead of sharing the app database. The application database is seeded with lightweight template data from `docker/db/sql/app/01_init.sql`.
-
-### 3. Configure backend env
-
-Create `envs/service.local.env` with at least:
-
-```bash
-DATABASE_URL=postgres://postgres:postgres@localhost:5432/postgres
-```
-
-### 4. Run the backend
+2. Start the backend:
 
 ```bash
 npm run dev:service
 ```
 
-### 5. Run the frontend
+3. Start the frontend:
 
 ```bash
 npm run dev:web
 ```
 
-### 6. Local URLs
+4. Open:
 
 - Web: `http://localhost:5173`
-- Web (containerized): `http://localhost:3001`
+- Callback form: `http://localhost:5173/callback-request`
 - API: `http://localhost:3002`
 - Swagger UI: `http://localhost:3002/docs`
-- OpenAPI JSON: `http://localhost:3002/docs/openapi.json`
 
-## OpenAPI Workflow
+## Architecture
 
-When you change backend DTOs, routes, or response shapes:
+Backend:
+
+- `POST /api/callback-requests` accepts the submission payload
+- `class-validator` enforces the same rules as the UI
+- `callback-request-html.ts` renders a self-contained HTML document
+- `callback-request-storage.service.ts` writes the HTML file to disk
+
+Frontend:
+
+- `packages/web/src/pages/callback-request.vue` contains the callback form UX
+- `packages/web/src/api/callbackRequests.ts` owns the typed HTTP call
+- `packages/web/src/composables/queries/useCallbackRequests.ts` owns the Vue Query mutation
+- `/` is now a lightweight landing page for the callback flow only
+
+Generated contract:
+
+- `npm run openapi` refreshes `packages/service/openapi.json`
+- The same command refreshes `packages/shared-api/src/generated/openapi.ts`
+
+## Storage
+
+Generated HTML files are written to:
 
 ```bash
-DATABASE_URL=postgres://postgres:postgres@localhost:5432/postgres npm run openapi
+packages/service/storage/callback-requests
 ```
 
-That updates:
+Override the location with:
 
-- `packages/service/openapi.json`
-- `packages/shared-api/src/generated/openapi.ts`
+```bash
+CALLBACK_REQUEST_STORAGE_DIR=/absolute/or/relative/path
+```
 
-## Suggested Template Cleanup
+The path is resolved from the backend process working directory.
 
-If you want to spin this into a neutral starter, do the next cleanup pass in this order:
+## Key Decisions
 
-1. Replace the example `tags/projects/tasks/notes` domain with your app domain.
-2. Decide whether Keycloak should remain in the default template or become optional.
-3. Replace SQL bootstrap files with Prisma migrations and a seed workflow.
-4. Keep the typed API and Vue Query layering unchanged.
+- Existing customers only need customer number plus shared contact fields; new prospects provide the full personal-detail set.
+- Email remains required for both paths so the sales team has a stable contact identifier.
+- No database layer is used for this prototype because the requirement only asked for validated intake plus server-side HTML persistence.
+- OpenAPI remains checked in so the frontend can continue using generated types instead of local duplicate DTOs.

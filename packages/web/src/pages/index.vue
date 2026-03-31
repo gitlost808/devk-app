@@ -1,69 +1,73 @@
 <template>
-  <div class="d-flex flex-column ga-6">
-    <section>
-      <p class="text-overline mb-2">Starter overview</p>
-      <h1 class="text-h4 font-weight-bold">Template dashboard</h1>
-      <p class="text-body-1 text-medium-emphasis mt-2">
-        This example app shows common patterns: relational CRUD, filtered lists,
-        optimistic invalidation via Vue Query, and a small dashboard summary endpoint.
+  <section class="overview d-flex flex-column ga-6">
+    <div class="overview-hero">
+      <p class="text-overline mb-2 text-white">DEVK callback flow</p>
+      <h1 class="text-h3 font-weight-bold text-white">Single-purpose intake app</h1>
+      <p class="text-body-1 text-blue-grey-lighten-4 mt-3">
+        This repository has been trimmed down to one path: collecting callback
+        requests, validating them, and storing them as HTML for later processing.
       </p>
-    </section>
+      <div class="d-flex flex-wrap ga-3 mt-6">
+        <v-btn color="white" to="/callback-request" variant="flat">
+          Open callback form
+        </v-btn>
+        <v-btn
+          class="text-white"
+          href="http://localhost:3002/docs"
+          target="_blank"
+          variant="outlined"
+        >
+          Open API docs
+        </v-btn>
+      </div>
+    </div>
 
     <v-row>
-      <v-col v-for="metric in metrics" :key="metric.label" cols="12" sm="6" lg="2">
-        <v-card>
-          <v-card-text>
-            <p class="text-overline">{{ metric.label }}</p>
-            <p class="text-h4 font-weight-bold">{{ metric.value }}</p>
+      <v-col v-for="item in highlights" :key="item.title" cols="12" md="4">
+        <v-card class="overview-card" elevation="0">
+          <v-card-text class="pa-6">
+            <p class="text-overline mb-2">{{ item.kicker }}</p>
+            <h2 class="text-h6 mb-2">{{ item.title }}</h2>
+            <p class="text-body-2 text-medium-emphasis mb-0">{{ item.body }}</p>
           </v-card-text>
         </v-card>
       </v-col>
     </v-row>
-
-    <v-card>
-      <v-card-title>Recent open tasks</v-card-title>
-      <v-divider />
-      <v-list lines="two">
-        <v-list-item v-for="task in recentTasks" :key="task.id">
-          <template #prepend>
-            <v-chip size="small" variant="tonal">{{ task.priority }}</v-chip>
-          </template>
-          <v-list-item-title>{{ task.title }}</v-list-item-title>
-          <v-list-item-subtitle>
-            {{ task.project?.name || 'No project' }}
-            <span v-if="task.dueDate">
-              • due <UtilDateFormat :date="task.dueDate" format="keyboardDateTime24h" />
-            </span>
-          </v-list-item-subtitle>
-          <template #append>
-            <v-chip size="small">{{ task.status }}</v-chip>
-          </template>
-        </v-list-item>
-        <v-list-item v-if="!recentTasks.length">
-          <v-list-item-title>No open tasks yet.</v-list-item-title>
-        </v-list-item>
-      </v-list>
-    </v-card>
-  </div>
+  </section>
 </template>
 
 <script setup lang="ts">
-import { useDashboardSummaryQuery } from '@/composables/queries/useDashboard';
-
-const dashboardSummaryQuery = useDashboardSummaryQuery();
-
-const metrics = computed(() => {
-  const summary = dashboardSummaryQuery.data.value;
-
-  return [
-    { label: 'Tags', value: summary?.tagCount ?? 0 },
-    { label: 'Projects', value: summary?.projectCount ?? 0 },
-    { label: 'Tasks', value: summary?.taskCount ?? 0 },
-    { label: 'Completed', value: summary?.completedTaskCount ?? 0 },
-    { label: 'Overdue', value: summary?.overdueTaskCount ?? 0 },
-    { label: 'Notes', value: summary?.noteCount ?? 0 },
-  ];
-});
-
-const recentTasks = computed(() => dashboardSummaryQuery.data.value?.recentTasks ?? []);
+const highlights = [
+  {
+    kicker: 'Validation',
+    title: 'Conditional rules by customer status',
+    body: 'Existing customers provide customer number, while new prospects provide full contact details.',
+  },
+  {
+    kicker: 'Persistence',
+    title: 'Server-side HTML storage',
+    body: 'Every successful submission becomes a timestamped HTML file for downstream pickup by another service.',
+  },
+  {
+    kicker: 'Contract',
+    title: 'Typed API and mirrored client rules',
+    body: 'The Vue form and Nest endpoint share one generated OpenAPI contract for the callback request payload.',
+  },
+];
 </script>
+
+<style scoped>
+.overview-hero {
+  padding: 32px;
+  border-radius: 28px;
+  background:
+    radial-gradient(circle at top right, rgba(255, 255, 255, 0.22), transparent 32%),
+    linear-gradient(135deg, #0f3d73 0%, #1667a8 45%, #6fb6d9 100%);
+}
+
+.overview-card {
+  border: 1px solid rgba(15, 61, 115, 0.08);
+  border-radius: 24px;
+  background: linear-gradient(180deg, #ffffff 0%, #f9fbfd 100%);
+}
+</style>

@@ -3,9 +3,9 @@
     <v-layout>
       <v-navigation-drawer v-model="drawer">
         <div class="px-4 pt-4">
-          <p class="text-overline mb-1">Template</p>
+          <p class="text-overline mb-1">DEVK prototype</p>
           <p class="text-body-2 text-medium-emphasis">
-            Generic example app with CRUD, relations, filters, and dashboard data.
+            Online callback intake for phone-sales follow-up.
           </p>
         </div>
         <v-divider class="my-4" />
@@ -15,7 +15,7 @@
       </v-navigation-drawer>
       <v-app-bar>
         <v-app-bar-nav-icon @click="drawer = !drawer" />
-        <v-app-bar-title>App Template</v-app-bar-title>
+        <v-app-bar-title>DEVK Callback Requests</v-app-bar-title>
         <v-spacer />
         <slot name="controls" />
       </v-app-bar>
@@ -32,29 +32,12 @@
 const drawer = ref(false)
 const menu = computed(() => ([
   {
-    name: "Dashboard",
+    name: "Overview",
     page: "/",
   },
   {
-    name: "Library",
-    items: [
-      {
-        name: "Tags",
-        page: "/tags",
-      },
-      {
-        name: "Projects",
-        page: "/projects",
-      },
-      {
-        name: "Tasks",
-        page: "/tasks",
-      },
-    ],
-  },
-  {
-    name: "Notes",
-    page: "/notes",
+    name: "Callback form",
+    page: "/callback-request",
   },
 ]))
 </script>

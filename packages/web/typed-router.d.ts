@@ -34,30 +34,9 @@ declare module 'vue-router/auto-routes' {
       Record<never, never>,
       | never
     >,
-    '/notes': RouteRecordInfo<
-      '/notes',
-      '/notes',
-      Record<never, never>,
-      Record<never, never>,
-      | never
-    >,
-    '/projects': RouteRecordInfo<
-      '/projects',
-      '/projects',
-      Record<never, never>,
-      Record<never, never>,
-      | never
-    >,
-    '/tags': RouteRecordInfo<
-      '/tags',
-      '/tags',
-      Record<never, never>,
-      Record<never, never>,
-      | never
-    >,
-    '/tasks': RouteRecordInfo<
-      '/tasks',
-      '/tasks',
+    '/callback-request': RouteRecordInfo<
+      '/callback-request',
+      '/callback-request',
       Record<never, never>,
       Record<never, never>,
       | never
@@ -81,27 +60,9 @@ declare module 'vue-router/auto-routes' {
       views:
         | never
     }
-    'src/pages/notes.vue': {
+    'src/pages/callback-request.vue': {
       routes:
-        | '/notes'
-      views:
-        | never
-    }
-    'src/pages/projects.vue': {
-      routes:
-        | '/projects'
-      views:
-        | never
-    }
-    'src/pages/tags.vue': {
-      routes:
-        | '/tags'
-      views:
-        | never
-    }
-    'src/pages/tasks.vue': {
-      routes:
-        | '/tasks'
+        | '/callback-request'
       views:
         | never
     }

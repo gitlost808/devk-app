@@ -1,19 +1,15 @@
 {
   "name": "app-template",
   "version": "1.0.0",
-  "description": "Reusable full-stack web app template with a NestJS service, Vue frontend, and generated shared OpenAPI types.",
+  "description": "DEVK callback request prototype with a NestJS service, Vue frontend, and generated shared OpenAPI types.",
   "main": "index.js",
-  "directories": {
-    "doc": "docs"
-  },
   "scripts": {
     "build": "npm run build --workspaces --if-present",
     "lint": "npm run lint --workspaces --if-present",
     "lint:fix": "npm run lint --workspaces --if-present -- --fix",
     "test": "npm run test --workspaces --if-present",
     "typecheck": "npm run typecheck --workspaces --if-present",
-    "docker:up": "bash ./bin/init.sh",
-    "dev:service": "bash -lc 'set -a; source envs/service.local.env; set +a; cd packages/service && npm run start:dev'",
+    "dev:service": "npm run start:dev --workspace @app-template/service",
     "dev:web": "npm run dev --workspace @app-template/web -- --host 0.0.0.0 --port 5173",
     "openapi": "npm run openapi:write --workspace @app-template/service && npm run generate:types --workspace @app-template/shared-api"
   },
