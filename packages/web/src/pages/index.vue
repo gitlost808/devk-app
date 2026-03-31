@@ -1,15 +1,14 @@
 <template>
   <section class="overview d-flex flex-column ga-6">
     <div class="overview-hero">
-      <p class="text-overline mb-2 text-white">DEVK callback flow</p>
-      <h1 class="text-h3 font-weight-bold text-white">Single-purpose intake app</h1>
+      <p class="text-overline mb-2 text-white">{{ t('overview.eyebrow') }}</p>
+      <h1 class="text-h3 font-weight-bold text-white">{{ t('overview.title') }}</h1>
       <p class="text-body-1 text-blue-grey-lighten-4 mt-3">
-        This repository has been trimmed down to one path: collecting callback
-        requests, validating them, and storing them as HTML for later processing.
+        {{ t('overview.body') }}
       </p>
       <div class="d-flex flex-wrap ga-3 mt-6">
         <v-btn color="white" to="/callback-request" variant="flat">
-          Open callback form
+          {{ t('overview.openForm') }}
         </v-btn>
         <v-btn
           class="text-white"
@@ -17,7 +16,7 @@
           target="_blank"
           variant="outlined"
         >
-          Open API docs
+          {{ t('overview.openDocs') }}
         </v-btn>
       </div>
     </div>
@@ -37,23 +36,27 @@
 </template>
 
 <script setup lang="ts">
-const highlights = [
+import { useI18n } from 'vue-i18n';
+
+const { t } = useI18n();
+
+const highlights = computed(() => [
   {
-    kicker: 'Validation',
-    title: 'Conditional rules by customer status',
-    body: 'Existing customers provide customer number, while new prospects provide full contact details.',
+    kicker: t('overview.cards.validation.kicker'),
+    title: t('overview.cards.validation.title'),
+    body: t('overview.cards.validation.body'),
   },
   {
-    kicker: 'Persistence',
-    title: 'Server-side HTML storage',
-    body: 'Every successful submission becomes a timestamped HTML file for downstream pickup by another service.',
+    kicker: t('overview.cards.persistence.kicker'),
+    title: t('overview.cards.persistence.title'),
+    body: t('overview.cards.persistence.body'),
   },
   {
-    kicker: 'Contract',
-    title: 'Typed API and mirrored client rules',
-    body: 'The Vue form and Nest endpoint share one generated OpenAPI contract for the callback request payload.',
+    kicker: t('overview.cards.contract.kicker'),
+    title: t('overview.cards.contract.title'),
+    body: t('overview.cards.contract.body'),
   },
-];
+]);
 </script>
 
 <style scoped>

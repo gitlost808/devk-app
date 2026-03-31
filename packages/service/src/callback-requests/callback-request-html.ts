@@ -3,27 +3,102 @@ import {
   ContactTimePreference,
   InsuranceCategory,
 } from './dto/create-callback-request.dto';
+import { type CallbackRequestLocale } from './callback-request-locale';
 
-const contactTimeLabels: Record<ContactTimePreference, string> = {
-  [ContactTimePreference.MORNING]: 'Morning (08:00-11:00)',
-  [ContactTimePreference.MIDDAY]: 'Midday (11:00-14:00)',
-  [ContactTimePreference.AFTERNOON]: 'Afternoon (14:00-17:00)',
-  [ContactTimePreference.EVENING]: 'Evening (17:00-20:00)',
-  [ContactTimePreference.FLEXIBLE]: 'Flexible',
-};
-
-const insuranceCategoryLabels: Record<InsuranceCategory, string> = {
-  [InsuranceCategory.CAR]: 'Car insurance',
-  [InsuranceCategory.HOME]: 'Home insurance',
-  [InsuranceCategory.LIABILITY]: 'Personal liability',
-  [InsuranceCategory.HEALTH]: 'Health insurance',
-  [InsuranceCategory.LEGAL]: 'Legal protection',
-  [InsuranceCategory.LIFE]: 'Life insurance',
-};
+const localizedCopy = {
+  en: {
+    lang: 'en',
+    titlePrefix: 'Callback request',
+    eyebrow: 'DEVK online callback request',
+    title: 'New callback request',
+    intro: 'This file is stored for later processing by the phone-based sales team.',
+    storedAt: 'Stored at',
+    customerStatus: 'Customer status',
+    existingCustomer: 'Existing DEVK customer',
+    newProspect: 'New prospect',
+    coreDetails: 'Core details',
+    customerNumber: 'Customer number',
+    preferredContactTime: 'Preferred contact time',
+    emailAddress: 'Email address',
+    privacyAccepted: 'Privacy policy accepted',
+    yes: 'Yes',
+    no: 'No',
+    personalDetails: 'Personal details',
+    firstName: 'First name',
+    lastName: 'Last name',
+    postalCode: 'Postal code',
+    city: 'City',
+    profession: 'Profession',
+    employer: 'Employer',
+    insuranceInterests: 'Insurance interests',
+    comment: 'Comment',
+    notProvided: 'Not provided',
+    contactTimeLabels: {
+      [ContactTimePreference.MORNING]: 'Morning (08:00-11:00)',
+      [ContactTimePreference.MIDDAY]: 'Midday (11:00-14:00)',
+      [ContactTimePreference.AFTERNOON]: 'Afternoon (14:00-17:00)',
+      [ContactTimePreference.EVENING]: 'Evening (17:00-20:00)',
+      [ContactTimePreference.FLEXIBLE]: 'Flexible',
+    },
+    insuranceCategoryLabels: {
+      [InsuranceCategory.CAR]: 'Car insurance',
+      [InsuranceCategory.HOME]: 'Home insurance',
+      [InsuranceCategory.LIABILITY]: 'Personal liability',
+      [InsuranceCategory.HEALTH]: 'Health insurance',
+      [InsuranceCategory.LEGAL]: 'Legal protection',
+      [InsuranceCategory.LIFE]: 'Life insurance',
+    },
+  },
+  de: {
+    lang: 'de',
+    titlePrefix: 'Rückrufanfrage',
+    eyebrow: 'DEVK Online-Rückrufanfrage',
+    title: 'Neue Rückrufanfrage',
+    intro:
+      'Diese Datei wurde für die spätere Bearbeitung durch das telefonische Vertriebsteam gespeichert.',
+    storedAt: 'Gespeichert am',
+    customerStatus: 'Kundenstatus',
+    existingCustomer: 'Bestehender DEVK Kunde',
+    newProspect: 'Neuer Interessent',
+    coreDetails: 'Kerndaten',
+    customerNumber: 'Kundennummer',
+    preferredContactTime: 'Bevorzugte Kontaktzeit',
+    emailAddress: 'E-Mail-Adresse',
+    privacyAccepted: 'Datenschutzerklärung akzeptiert',
+    yes: 'Ja',
+    no: 'Nein',
+    personalDetails: 'Persönliche Daten',
+    firstName: 'Vorname',
+    lastName: 'Nachname',
+    postalCode: 'PLZ',
+    city: 'Wohnort',
+    profession: 'Beruf',
+    employer: 'Arbeitgeber',
+    insuranceInterests: 'Versicherungsinteressen',
+    comment: 'Kommentar',
+    notProvided: 'Nicht angegeben',
+    contactTimeLabels: {
+      [ContactTimePreference.MORNING]: 'Vormittag (08:00-11:00)',
+      [ContactTimePreference.MIDDAY]: 'Mittagszeit (11:00-14:00)',
+      [ContactTimePreference.AFTERNOON]: 'Nachmittag (14:00-17:00)',
+      [ContactTimePreference.EVENING]: 'Abend (17:00-20:00)',
+      [ContactTimePreference.FLEXIBLE]: 'Flexibel',
+    },
+    insuranceCategoryLabels: {
+      [InsuranceCategory.CAR]: 'Kfz-Versicherung',
+      [InsuranceCategory.HOME]: 'Hausratversicherung',
+      [InsuranceCategory.LIABILITY]: 'Privathaftpflicht',
+      [InsuranceCategory.HEALTH]: 'Krankenversicherung',
+      [InsuranceCategory.LEGAL]: 'Rechtsschutz',
+      [InsuranceCategory.LIFE]: 'Lebensversicherung',
+    },
+  },
+} as const;
 
 type HtmlMeta = {
   fileName: string;
   storedAt: Date;
+  locale: CallbackRequestLocale;
 };
 
 function escapeHtml(value: string): string {
@@ -35,9 +110,9 @@ function escapeHtml(value: string): string {
     .replaceAll("'", '&#39;');
 }
 
-function renderValue(value: string | undefined): string {
+function renderValue(value: string | undefined, emptyLabel: string): string {
   if (!value) {
-    return '<span class="empty">Not provided</span>';
+    return `<span class="empty">${escapeHtml(emptyLabel)}</span>`;
   }
 
   return escapeHtml(value);
@@ -51,16 +126,17 @@ export function buildCallbackRequestHtml(
   dto: CreateCallbackRequestDto,
   meta: HtmlMeta,
 ): string {
+  const copy = localizedCopy[meta.locale];
   const categories = dto.insuranceCategories.map(
-    (category) => insuranceCategoryLabels[category],
+    (category) => copy.insuranceCategoryLabels[category],
   );
 
   return `<!DOCTYPE html>
-<html lang="en">
+<html lang="${copy.lang}">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Callback request ${escapeHtml(meta.fileName)}</title>
+    <title>${escapeHtml(copy.titlePrefix)} ${escapeHtml(meta.fileName)}</title>
     <style>
       :root {
         color-scheme: light;
@@ -140,61 +216,61 @@ export function buildCallbackRequestHtml(
   </head>
   <body>
     <main>
-      <p class="eyebrow">DEVK online callback request</p>
-      <h1>New callback request</h1>
-      <p>This file is stored for later processing by the phone-based sales team.</p>
+      <p class="eyebrow">${escapeHtml(copy.eyebrow)}</p>
+      <h1>${escapeHtml(copy.title)}</h1>
+      <p>${escapeHtml(copy.intro)}</p>
 
       <section class="meta">
         <div class="meta-card">
-          <p class="eyebrow">Stored at</p>
+          <p class="eyebrow">${escapeHtml(copy.storedAt)}</p>
           <p>${escapeHtml(meta.storedAt.toISOString())}</p>
         </div>
         <div class="meta-card">
-          <p class="eyebrow">Customer status</p>
-          <p>${dto.isExistingCustomer ? 'Existing DEVK customer' : 'New prospect'}</p>
+          <p class="eyebrow">${escapeHtml(copy.customerStatus)}</p>
+          <p>${dto.isExistingCustomer ? escapeHtml(copy.existingCustomer) : escapeHtml(copy.newProspect)}</p>
         </div>
       </section>
 
       <section class="section">
-        <p class="eyebrow">Core details</p>
+        <p class="eyebrow">${escapeHtml(copy.coreDetails)}</p>
         <dl>
-          <dt>Customer number</dt>
-          <dd>${renderValue(dto.customerNumber)}</dd>
-          <dt>Preferred contact time</dt>
-          <dd>${escapeHtml(contactTimeLabels[dto.preferredContactTime])}</dd>
-          <dt>Email address</dt>
-          <dd>${renderValue(dto.email)}</dd>
-          <dt>Privacy policy accepted</dt>
-          <dd>${dto.acceptPrivacyPolicy ? 'Yes' : 'No'}</dd>
+          <dt>${escapeHtml(copy.customerNumber)}</dt>
+          <dd>${renderValue(dto.customerNumber, copy.notProvided)}</dd>
+          <dt>${escapeHtml(copy.preferredContactTime)}</dt>
+          <dd>${escapeHtml(copy.contactTimeLabels[dto.preferredContactTime])}</dd>
+          <dt>${escapeHtml(copy.emailAddress)}</dt>
+          <dd>${renderValue(dto.email, copy.notProvided)}</dd>
+          <dt>${escapeHtml(copy.privacyAccepted)}</dt>
+          <dd>${dto.acceptPrivacyPolicy ? escapeHtml(copy.yes) : escapeHtml(copy.no)}</dd>
         </dl>
       </section>
 
       <section class="section">
-        <p class="eyebrow">Personal details</p>
+        <p class="eyebrow">${escapeHtml(copy.personalDetails)}</p>
         <dl>
-          <dt>First name</dt>
-          <dd>${renderValue(dto.firstName)}</dd>
-          <dt>Last name</dt>
-          <dd>${renderValue(dto.lastName)}</dd>
-          <dt>Postal code</dt>
-          <dd>${renderValue(dto.postalCode)}</dd>
-          <dt>City</dt>
-          <dd>${renderValue(dto.city)}</dd>
-          <dt>Profession</dt>
-          <dd>${renderValue(dto.profession)}</dd>
-          <dt>Employer</dt>
-          <dd>${renderValue(dto.employer)}</dd>
+          <dt>${escapeHtml(copy.firstName)}</dt>
+          <dd>${renderValue(dto.firstName, copy.notProvided)}</dd>
+          <dt>${escapeHtml(copy.lastName)}</dt>
+          <dd>${renderValue(dto.lastName, copy.notProvided)}</dd>
+          <dt>${escapeHtml(copy.postalCode)}</dt>
+          <dd>${renderValue(dto.postalCode, copy.notProvided)}</dd>
+          <dt>${escapeHtml(copy.city)}</dt>
+          <dd>${renderValue(dto.city, copy.notProvided)}</dd>
+          <dt>${escapeHtml(copy.profession)}</dt>
+          <dd>${renderValue(dto.profession, copy.notProvided)}</dd>
+          <dt>${escapeHtml(copy.employer)}</dt>
+          <dd>${renderValue(dto.employer, copy.notProvided)}</dd>
         </dl>
       </section>
 
       <section class="section">
-        <p class="eyebrow">Insurance interests</p>
+        <p class="eyebrow">${escapeHtml(copy.insuranceInterests)}</p>
         <ul>${renderList(categories)}</ul>
       </section>
 
       <section class="section">
-        <p class="eyebrow">Comment</p>
-        <p>${renderValue(dto.comment)}</p>
+        <p class="eyebrow">${escapeHtml(copy.comment)}</p>
+        <p>${renderValue(dto.comment, copy.notProvided)}</p>
       </section>
     </main>
   </body>

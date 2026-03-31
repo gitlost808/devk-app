@@ -2,31 +2,30 @@
   <div class="callback-page d-flex flex-column ga-6">
     <section class="hero">
       <div class="hero-copy">
-        <p class="text-overline mb-2 text-white">DEVK online tariff calculator</p>
-        <h1 class="text-h3 font-weight-bold text-white">Request a personal callback</h1>
+        <p class="text-overline mb-2 text-white">{{ t('callback.heroEyebrow') }}</p>
+        <h1 class="text-h3 font-weight-bold text-white">{{ t('callback.heroTitle') }}</h1>
         <p class="text-body-1 text-blue-grey-lighten-4 mt-3">
-          Share a few details and the sales team can pick up the conversation later.
-          Existing DEVK customers can submit with their customer number only.
+          {{ t('callback.heroBody') }}
         </p>
         <div class="hero-highlights mt-6">
           <div class="hero-chip">
-            <span class="hero-chip-label">Fast handover</span>
-            <span class="hero-chip-value">Stored as HTML for downstream processing</span>
+            <span class="hero-chip-label">{{ t('callback.highlights.handoverLabel') }}</span>
+            <span class="hero-chip-value">{{ t('callback.highlights.handoverValue') }}</span>
           </div>
           <div class="hero-chip">
-            <span class="hero-chip-label">Validation</span>
-            <span class="hero-chip-value">Client and server rules stay aligned</span>
+            <span class="hero-chip-label">{{ t('callback.highlights.validationLabel') }}</span>
+            <span class="hero-chip-value">{{ t('callback.highlights.validationValue') }}</span>
           </div>
         </div>
       </div>
       <v-card class="hero-panel" elevation="0">
         <v-card-text class="pa-6">
-          <p class="text-overline mb-2">How it works</p>
+          <p class="text-overline mb-2">{{ t('callback.howItWorks') }}</p>
           <ol class="hero-steps">
-            <li>Choose whether you are already a DEVK customer.</li>
-            <li>Provide either your customer number or your personal details.</li>
-            <li>Pick insurance interests and a preferred callback window.</li>
-            <li>Accept the privacy policy and submit the request.</li>
+            <li>{{ t('callback.steps.one') }}</li>
+            <li>{{ t('callback.steps.two') }}</li>
+            <li>{{ t('callback.steps.three') }}</li>
+            <li>{{ t('callback.steps.four') }}</li>
           </ol>
         </v-card-text>
       </v-card>
@@ -37,10 +36,10 @@
         <v-card class="form-card" elevation="0">
           <v-card-text class="pa-6 pa-md-8">
             <div class="d-flex flex-column ga-2 mb-6">
-              <p class="text-overline">Callback form</p>
-              <h2 class="text-h5 font-weight-bold">Tell us how to reach you</h2>
+              <p class="text-overline">{{ t('callback.formEyebrow') }}</p>
+              <h2 class="text-h5 font-weight-bold">{{ t('callback.formTitle') }}</h2>
               <p class="text-body-2 text-medium-emphasis">
-                Fields update automatically based on your customer status.
+                {{ t('callback.formBody') }}
               </p>
             </div>
 
@@ -49,7 +48,7 @@
               class="mb-6"
               type="error"
               variant="tonal"
-              title="Submission failed"
+              :title="t('callback.submitFailed')"
               :text="submitError"
             />
 
@@ -58,19 +57,15 @@
               class="mb-6"
               type="success"
               variant="tonal"
-              title="Request stored"
-            >
-              Your callback request was stored as
-              <strong>{{ submitSuccess.fileName }}</strong>
-              at
-              <strong>{{ formatStoredAt(submitSuccess.storedAt) }}</strong>.
-            </v-alert>
+              :title="t('callback.submitStored')"
+              :text="submitSuccessBody"
+            />
 
             <v-form @submit.prevent="handleSubmit">
               <div class="section-grid mb-8">
                 <div class="section-heading">
-                  <p class="text-overline">Customer status</p>
-                  <h3 class="text-h6">Who is requesting the callback?</h3>
+                  <p class="text-overline">{{ t('callback.sections.customerStatus.eyebrow') }}</p>
+                  <h3 class="text-h6">{{ t('callback.sections.customerStatus.title') }}</h3>
                 </div>
 
                 <v-radio-group
@@ -78,17 +73,17 @@
                   color="primary"
                   hide-details
                   inline
-                  label="Are you already a DEVK customer?"
+                  :label="t('callback.sections.customerStatus.label')"
                 >
-                  <v-radio :value="true" label="Yes, I already have a contract" />
-                  <v-radio :value="false" label="No, I am interested in a new contract" />
+                  <v-radio :value="true" :label="t('callback.sections.customerStatus.yes')" />
+                  <v-radio :value="false" :label="t('callback.sections.customerStatus.no')" />
                 </v-radio-group>
 
                 <v-text-field
                   v-if="form.isExistingCustomer"
                   v-model="form.customerNumber"
-                  label="Customer number"
-                  placeholder="Enter your DEVK customer number"
+                  :label="t('callback.sections.customerStatus.customerNumber')"
+                  :placeholder="t('callback.sections.customerStatus.customerNumberPlaceholder')"
                   :error-messages="errors.customerNumber"
                   required
                 />
@@ -96,15 +91,15 @@
 
               <div v-if="!form.isExistingCustomer" class="section-grid mb-8">
                 <div class="section-heading">
-                  <p class="text-overline">Personal details</p>
-                  <h3 class="text-h6">Prospect information</h3>
+                  <p class="text-overline">{{ t('callback.sections.personalDetails.eyebrow') }}</p>
+                  <h3 class="text-h6">{{ t('callback.sections.personalDetails.title') }}</h3>
                 </div>
 
                 <v-row>
                   <v-col cols="12" md="6">
                     <v-text-field
                       v-model="form.firstName"
-                      label="First name"
+                      :label="t('callback.sections.personalDetails.firstName')"
                       :error-messages="errors.firstName"
                       required
                     />
@@ -112,7 +107,7 @@
                   <v-col cols="12" md="6">
                     <v-text-field
                       v-model="form.lastName"
-                      label="Last name"
+                      :label="t('callback.sections.personalDetails.lastName')"
                       :error-messages="errors.lastName"
                       required
                     />
@@ -120,7 +115,7 @@
                   <v-col cols="12" md="4">
                     <v-text-field
                       v-model="form.postalCode"
-                      label="Postal code"
+                      :label="t('callback.sections.personalDetails.postalCode')"
                       maxlength="5"
                       :error-messages="errors.postalCode"
                       required
@@ -129,7 +124,7 @@
                   <v-col cols="12" md="8">
                     <v-text-field
                       v-model="form.city"
-                      label="City"
+                      :label="t('callback.sections.personalDetails.city')"
                       :error-messages="errors.city"
                       required
                     />
@@ -137,7 +132,7 @@
                   <v-col cols="12" md="6">
                     <v-text-field
                       v-model="form.profession"
-                      label="Profession"
+                      :label="t('callback.sections.personalDetails.profession')"
                       :error-messages="errors.profession"
                       required
                     />
@@ -145,7 +140,7 @@
                   <v-col cols="12" md="6">
                     <v-text-field
                       v-model="form.employer"
-                      label="Employer"
+                      :label="t('callback.sections.personalDetails.employer')"
                       :error-messages="errors.employer"
                       required
                     />
@@ -155,15 +150,15 @@
 
               <div class="section-grid mb-8">
                 <div class="section-heading">
-                  <p class="text-overline">Contact setup</p>
-                  <h3 class="text-h6">How should the team prepare?</h3>
+                  <p class="text-overline">{{ t('callback.sections.contact.eyebrow') }}</p>
+                  <h3 class="text-h6">{{ t('callback.sections.contact.title') }}</h3>
                 </div>
 
                 <v-row>
                   <v-col cols="12" md="6">
                     <v-text-field
                       v-model="form.email"
-                      label="Email address"
+                      :label="t('callback.sections.contact.email')"
                       type="email"
                       :error-messages="errors.email"
                       required
@@ -175,7 +170,7 @@
                       :items="contactTimeOptions"
                       item-title="label"
                       item-value="value"
-                      label="Preferred contact time"
+                      :label="t('callback.sections.contact.preferredContactTime')"
                       :error-messages="errors.preferredContactTime"
                       required
                     />
@@ -188,7 +183,7 @@
                       closable-chips
                       item-title="label"
                       item-value="value"
-                      label="Insurance categories of interest"
+                      :label="t('callback.sections.contact.insuranceCategories')"
                       multiple
                       :error-messages="errors.insuranceCategories"
                       required
@@ -199,8 +194,8 @@
                       v-model="form.comment"
                       auto-grow
                       counter="2000"
-                      label="Comment"
-                      placeholder="Optional context for the sales team"
+                      :label="t('callback.sections.contact.comment')"
+                      :placeholder="t('callback.sections.contact.commentPlaceholder')"
                       :error-messages="errors.comment"
                       rows="4"
                     />
@@ -210,8 +205,8 @@
 
               <div class="section-grid">
                 <div class="section-heading">
-                  <p class="text-overline">Privacy</p>
-                  <h3 class="text-h6">Consent is required</h3>
+                  <p class="text-overline">{{ t('callback.sections.privacy.eyebrow') }}</p>
+                  <h3 class="text-h6">{{ t('callback.sections.privacy.title') }}</h3>
                 </div>
 
                 <v-checkbox
@@ -220,25 +215,24 @@
                   :error-messages="errors.acceptPrivacyPolicy"
                 >
                   <template #label>
-                    I accept the privacy policy and agree that DEVK may process my
-                    request for callback coordination.
+                    {{ t('callback.sections.privacy.checkbox') }}
                   </template>
                 </v-checkbox>
               </div>
 
               <div class="d-flex justify-space-between align-center flex-wrap ga-4 mt-8">
                 <p class="text-body-2 text-medium-emphasis">
-                  Submission writes a server-side HTML file. No email is sent here.
+                  {{ t('callback.footer') }}
                 </p>
                 <div class="d-flex ga-3">
-                  <v-btn variant="text" @click="resetForm">Reset</v-btn>
+                  <v-btn variant="text" @click="resetForm">{{ t('callback.reset') }}</v-btn>
                   <v-btn
                     color="primary"
                     :disabled="!canSubmit"
                     :loading="submitMutation.isPending.value"
                     type="submit"
                   >
-                    Store callback request
+                    {{ t('callback.submit') }}
                   </v-btn>
                 </div>
               </div>
@@ -251,23 +245,21 @@
         <div class="d-flex flex-column ga-4 sticky-col">
           <v-card class="side-card" elevation="0">
             <v-card-text class="pa-6">
-              <p class="text-overline mb-2">Rule summary</p>
+              <p class="text-overline mb-2">{{ t('callback.sidebar.rulesTitle') }}</p>
               <ul class="side-list">
-                <li>Existing customers only need customer number, email, callback time, and interests.</li>
-                <li>New prospects must provide full personal and contact details.</li>
-                <li>German postal code validation uses a simple five-digit check.</li>
-                <li>Privacy acceptance blocks submission until explicitly checked.</li>
+                <li>{{ t('callback.sidebar.rules.one') }}</li>
+                <li>{{ t('callback.sidebar.rules.two') }}</li>
+                <li>{{ t('callback.sidebar.rules.three') }}</li>
+                <li>{{ t('callback.sidebar.rules.four') }}</li>
               </ul>
             </v-card-text>
           </v-card>
 
           <v-card class="side-card" elevation="0">
             <v-card-text class="pa-6">
-              <p class="text-overline mb-2">Storage target</p>
+              <p class="text-overline mb-2">{{ t('callback.sidebar.storageTitle') }}</p>
               <p class="text-body-2 mb-0">
-                Files are written by the Nest service to
-                <code>packages/service/storage/callback-requests</code> by default,
-                or to <code>CALLBACK_REQUEST_STORAGE_DIR</code> if configured.
+                {{ t('callback.sidebar.storageBody') }}
               </p>
             </v-card-text>
           </v-card>
@@ -278,6 +270,7 @@
 </template>
 
 <script setup lang="ts">
+import { useI18n } from 'vue-i18n';
 import { ApiError } from '@/api/client';
 import { useSubmitCallbackRequestMutation } from '@/composables/queries/useCallbackRequests';
 
@@ -314,27 +307,27 @@ type FormState = {
 
 type ValidationErrors = Record<keyof FormState, string[]>;
 
+const { t, locale } = useI18n();
 const submitMutation = useSubmitCallbackRequestMutation();
 
-const contactTimeOptions: Array<{ label: string; value: ContactTimeValue }> = [
-  { label: 'Morning (08:00-11:00)', value: 'MORNING' },
-  { label: 'Midday (11:00-14:00)', value: 'MIDDAY' },
-  { label: 'Afternoon (14:00-17:00)', value: 'AFTERNOON' },
-  { label: 'Evening (17:00-20:00)', value: 'EVENING' },
-  { label: 'Flexible', value: 'FLEXIBLE' },
-];
+const contactTimeOptions = computed<Array<{ label: string; value: ContactTimeValue }>>(() => [
+  { label: t('callback.contactTimes.MORNING'), value: 'MORNING' },
+  { label: t('callback.contactTimes.MIDDAY'), value: 'MIDDAY' },
+  { label: t('callback.contactTimes.AFTERNOON'), value: 'AFTERNOON' },
+  { label: t('callback.contactTimes.EVENING'), value: 'EVENING' },
+  { label: t('callback.contactTimes.FLEXIBLE'), value: 'FLEXIBLE' },
+]);
 
-const insuranceCategoryOptions: Array<{
-  label: string;
-  value: InsuranceCategoryValue;
-}> = [
-  { label: 'Car insurance', value: 'CAR' },
-  { label: 'Home insurance', value: 'HOME' },
-  { label: 'Personal liability', value: 'LIABILITY' },
-  { label: 'Health insurance', value: 'HEALTH' },
-  { label: 'Legal protection', value: 'LEGAL' },
-  { label: 'Life insurance', value: 'LIFE' },
-];
+const insuranceCategoryOptions = computed<
+  Array<{ label: string; value: InsuranceCategoryValue }>
+>(() => [
+  { label: t('callback.insuranceCategories.CAR'), value: 'CAR' },
+  { label: t('callback.insuranceCategories.HOME'), value: 'HOME' },
+  { label: t('callback.insuranceCategories.LIABILITY'), value: 'LIABILITY' },
+  { label: t('callback.insuranceCategories.HEALTH'), value: 'HEALTH' },
+  { label: t('callback.insuranceCategories.LEGAL'), value: 'LEGAL' },
+  { label: t('callback.insuranceCategories.LIFE'), value: 'LIFE' },
+]);
 
 function createInitialFormState(): FormState {
   return {
@@ -378,6 +371,17 @@ const submitSuccess = ref<{
   fileName: string;
   storedAt: string;
 } | null>(null);
+
+const submitSuccessBody = computed(() => {
+  if (!submitSuccess.value) {
+    return '';
+  }
+
+  return t('callback.submitStoredBody', {
+    fileName: submitSuccess.value.fileName,
+    storedAt: formatStoredAt(submitSuccess.value.storedAt),
+  });
+});
 
 const submitError = computed(() => {
   const error = submitMutation.error.value;
@@ -437,41 +441,41 @@ function validateForm(state: FormState): ValidationErrors {
   const trimmedEmail = state.email.trim();
 
   if (state.isExistingCustomer && !state.customerNumber.trim()) {
-    addError(nextErrors, 'customerNumber', 'Customer number is required.');
+    addError(nextErrors, 'customerNumber', t('callback.validation.customerNumberRequired'));
   }
 
   if (!state.isExistingCustomer) {
     if (!state.firstName.trim()) {
-      addError(nextErrors, 'firstName', 'First name is required.');
+      addError(nextErrors, 'firstName', t('callback.validation.firstNameRequired'));
     }
     if (!state.lastName.trim()) {
-      addError(nextErrors, 'lastName', 'Last name is required.');
+      addError(nextErrors, 'lastName', t('callback.validation.lastNameRequired'));
     }
     if (!/^\d{5}$/.test(state.postalCode.trim())) {
-      addError(nextErrors, 'postalCode', 'Enter a valid five-digit postal code.');
+      addError(nextErrors, 'postalCode', t('callback.validation.postalCodeInvalid'));
     }
     if (!state.city.trim()) {
-      addError(nextErrors, 'city', 'City is required.');
+      addError(nextErrors, 'city', t('callback.validation.cityRequired'));
     }
     if (!state.profession.trim()) {
-      addError(nextErrors, 'profession', 'Profession is required.');
+      addError(nextErrors, 'profession', t('callback.validation.professionRequired'));
     }
     if (!state.employer.trim()) {
-      addError(nextErrors, 'employer', 'Employer is required.');
+      addError(nextErrors, 'employer', t('callback.validation.employerRequired'));
     }
   }
 
   if (!trimmedEmail) {
-    addError(nextErrors, 'email', 'Email address is required.');
+    addError(nextErrors, 'email', t('callback.validation.emailRequired'));
   } else if (!emailPattern.test(trimmedEmail)) {
-    addError(nextErrors, 'email', 'Enter a valid email address.');
+    addError(nextErrors, 'email', t('callback.validation.emailInvalid'));
   }
 
   if (!state.preferredContactTime) {
     addError(
       nextErrors,
       'preferredContactTime',
-      'Preferred contact time is required.',
+      t('callback.validation.preferredContactTimeRequired'),
     );
   }
 
@@ -479,19 +483,19 @@ function validateForm(state: FormState): ValidationErrors {
     addError(
       nextErrors,
       'insuranceCategories',
-      'Select at least one insurance category.',
+      t('callback.validation.insuranceCategoriesRequired'),
     );
   }
 
   if (state.comment.length > 2000) {
-    addError(nextErrors, 'comment', 'Comment must not exceed 2000 characters.');
+    addError(nextErrors, 'comment', t('callback.validation.commentTooLong'));
   }
 
   if (!state.acceptPrivacyPolicy) {
     addError(
       nextErrors,
       'acceptPrivacyPolicy',
-      'You must accept the privacy policy before submitting.',
+      t('callback.validation.privacyRequired'),
     );
   }
 
@@ -522,21 +526,24 @@ async function handleSubmit() {
 
   try {
     const receipt = await submitMutation.mutateAsync({
-      isExistingCustomer: form.isExistingCustomer,
-      customerNumber: form.isExistingCustomer
-        ? form.customerNumber.trim()
-        : undefined,
-      firstName: form.isExistingCustomer ? undefined : form.firstName.trim(),
-      lastName: form.isExistingCustomer ? undefined : form.lastName.trim(),
-      postalCode: form.isExistingCustomer ? undefined : form.postalCode.trim(),
-      city: form.isExistingCustomer ? undefined : form.city.trim(),
-      profession: form.isExistingCustomer ? undefined : form.profession.trim(),
-      employer: form.isExistingCustomer ? undefined : form.employer.trim(),
-      email: form.email.trim(),
-      preferredContactTime: form.preferredContactTime,
-      insuranceCategories: [...form.insuranceCategories],
-      comment: form.comment.trim() || undefined,
-      acceptPrivacyPolicy: true,
+      locale: locale.value,
+      input: {
+        isExistingCustomer: form.isExistingCustomer,
+        customerNumber: form.isExistingCustomer
+          ? form.customerNumber.trim()
+          : undefined,
+        firstName: form.isExistingCustomer ? undefined : form.firstName.trim(),
+        lastName: form.isExistingCustomer ? undefined : form.lastName.trim(),
+        postalCode: form.isExistingCustomer ? undefined : form.postalCode.trim(),
+        city: form.isExistingCustomer ? undefined : form.city.trim(),
+        profession: form.isExistingCustomer ? undefined : form.profession.trim(),
+        employer: form.isExistingCustomer ? undefined : form.employer.trim(),
+        email: form.email.trim(),
+        preferredContactTime: form.preferredContactTime,
+        insuranceCategories: [...form.insuranceCategories],
+        comment: form.comment.trim() || undefined,
+        acceptPrivacyPolicy: true,
+      },
     });
 
     submitSuccess.value = {
@@ -549,7 +556,7 @@ async function handleSubmit() {
 }
 
 function formatStoredAt(value: string): string {
-  return new Date(value).toLocaleString();
+  return new Date(value).toLocaleString(locale.value);
 }
 </script>
 

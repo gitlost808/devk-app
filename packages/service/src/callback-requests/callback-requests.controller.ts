@@ -1,5 +1,10 @@
-import { Body, Controller, Post } from '@nestjs/common';
-import { ApiCreatedResponse, ApiOperation, ApiTags } from '@nestjs/swagger';
+import { Body, Controller, Headers, Post } from '@nestjs/common';
+import {
+  ApiCreatedResponse,
+  ApiHeader,
+  ApiOperation,
+  ApiTags,
+} from '@nestjs/swagger';
 import {
   CallbackRequestReceiptDto,
   CreateCallbackRequestDto,
@@ -15,10 +20,16 @@ export class CallbackRequestsController {
 
   @Post()
   @ApiOperation({ summary: 'Store a callback request as an HTML file' })
+  @ApiHeader({
+    name: 'Accept-Language',
+    required: false,
+    description: 'Preferred locale for generated storage output, e.g. de or en.',
+  })
   @ApiCreatedResponse({ type: CallbackRequestReceiptDto })
   create(
     @Body() dto: CreateCallbackRequestDto,
+    @Headers('accept-language') acceptLanguage?: string,
   ): Promise<CallbackRequestReceiptDto> {
-    return this.callbackRequestsService.create(dto);
+    return this.callbackRequestsService.create(dto, acceptLanguage);
   }
 }

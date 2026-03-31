@@ -10,6 +10,7 @@ This repository now contains a single-purpose full-stack prototype for the DEVK 
 
 - Collects callback requests from existing DEVK customers and new prospects
 - Applies conditional validation on both client and server
+- Includes template-ready `vue-i18n` support with German and English UI copy
 - Requires privacy-policy acceptance before submission
 - Stores every successful submission as an HTML file on the server
 - Does not send email; another service can process the stored files later
@@ -55,6 +56,7 @@ Frontend:
 - `packages/web/src/pages/callback-request.vue` contains the callback form UX
 - `packages/web/src/api/callbackRequests.ts` owns the typed HTTP call
 - `packages/web/src/composables/queries/useCallbackRequests.ts` owns the Vue Query mutation
+- `packages/web/src/plugins/i18n.ts` and `packages/web/src/i18n/messages.ts` provide reusable app-level translation support
 - `/` is now a lightweight landing page for the callback flow only
 
 Generated contract:
