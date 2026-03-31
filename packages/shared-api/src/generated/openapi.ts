@@ -115,8 +115,7 @@ export interface operations {
     CallbackRequestsController_create: {
         parameters: {
             query?: never;
-            header: {
-                "accept-language": string;
+            header?: {
                 /** @description Preferred locale for generated storage output, e.g. de or en. */
                 "Accept-Language"?: string;
             };

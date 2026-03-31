@@ -17,7 +17,8 @@
         <v-app-bar-nav-icon @click="drawer = !drawer" />
         <v-app-bar-title>{{ t('app.title') }}</v-app-bar-title>
         <v-spacer />
-        <v-select v-model="locale" class="locale-switch" density="compact" hide-details :items="localeOptions"
+        <v-select
+v-model="locale" class="locale-switch" density="compact" hide-details :items="localeOptions"
           item-title="label" item-value="value" :label="t('app.language')" variant="outlined" />
         <slot name="controls" />
       </v-app-bar>

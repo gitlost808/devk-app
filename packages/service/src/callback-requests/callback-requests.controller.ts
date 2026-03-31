@@ -1,10 +1,11 @@
-import { Body, Controller, Headers, Post } from '@nestjs/common';
+import { Body, Controller, Post, Req } from '@nestjs/common';
 import {
   ApiCreatedResponse,
   ApiHeader,
   ApiOperation,
   ApiTags,
 } from '@nestjs/swagger';
+import type { FastifyRequest } from 'fastify';
 import {
   CallbackRequestReceiptDto,
   CreateCallbackRequestDto,
@@ -28,8 +29,13 @@ export class CallbackRequestsController {
   @ApiCreatedResponse({ type: CallbackRequestReceiptDto })
   create(
     @Body() dto: CreateCallbackRequestDto,
-    @Headers('accept-language') acceptLanguage?: string,
+    @Req() request: FastifyRequest,
   ): Promise<CallbackRequestReceiptDto> {
-    return this.callbackRequestsService.create(dto, acceptLanguage);
+    const acceptLanguage = request.headers['accept-language'];
+
+    return this.callbackRequestsService.create(
+      dto,
+      typeof acceptLanguage === 'string' ? acceptLanguage : undefined,
+    );
   }
 }

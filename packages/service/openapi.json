@@ -21,14 +21,6 @@
         "operationId": "CallbackRequestsController_create",
         "parameters": [
           {
-            "name": "accept-language",
-            "required": true,
-            "in": "header",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
             "name": "Accept-Language",
             "in": "header",
             "description": "Preferred locale for generated storage output, e.g. de or en.",

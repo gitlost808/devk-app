@@ -43,10 +43,12 @@
               </p>
             </div>
 
-            <v-alert v-if="submitError" class="mb-6" type="error" variant="tonal" :title="t('callback.submitFailed')"
+            <v-alert
+v-if="submitError" class="mb-6" type="error" variant="tonal" :title="t('callback.submitFailed')"
               :text="submitError" />
 
-            <v-alert v-if="submitSuccess" class="mb-6" type="success" variant="tonal"
+            <v-alert
+v-if="submitSuccess" class="mb-6" type="success" variant="tonal"
               :title="t('callback.submitStored')" :text="submitSuccessBody" />
 
             <v-form @submit.prevent="handleSubmit">
@@ -56,13 +58,15 @@
                   <h3 class="text-h6">{{ t('callback.sections.customerStatus.title') }}</h3>
                 </div>
 
-                <v-radio-group v-model="form.isExistingCustomer" color="primary" hide-details inline
+                <v-radio-group
+v-model="form.isExistingCustomer" color="primary" hide-details inline
                   :label="t('callback.sections.customerStatus.label')">
                   <v-radio :value="true" :label="t('callback.sections.customerStatus.yes')" />
                   <v-radio :value="false" :label="t('callback.sections.customerStatus.no')" />
                 </v-radio-group>
 
-                <v-text-field v-if="form.isExistingCustomer" v-model="form.customerNumber"
+                <v-text-field
+v-if="form.isExistingCustomer" v-model="form.customerNumber"
                   :label="t('callback.sections.customerStatus.customerNumber')"
                   :placeholder="t('callback.sections.customerStatus.customerNumberPlaceholder')"
                   :error-messages="errors.customerNumber" required />
@@ -76,27 +80,33 @@
 
                 <v-row>
                   <v-col cols="12" md="6">
-                    <v-text-field v-model="form.firstName" :label="t('callback.sections.personalDetails.firstName')"
+                    <v-text-field
+v-model="form.firstName" :label="t('callback.sections.personalDetails.firstName')"
                       :error-messages="errors.firstName" required />
                   </v-col>
                   <v-col cols="12" md="6">
-                    <v-text-field v-model="form.lastName" :label="t('callback.sections.personalDetails.lastName')"
+                    <v-text-field
+v-model="form.lastName" :label="t('callback.sections.personalDetails.lastName')"
                       :error-messages="errors.lastName" required />
                   </v-col>
                   <v-col cols="12" md="4">
-                    <v-text-field v-model="form.postalCode" :label="t('callback.sections.personalDetails.postalCode')"
+                    <v-text-field
+v-model="form.postalCode" :label="t('callback.sections.personalDetails.postalCode')"
                       maxlength="5" :error-messages="errors.postalCode" required />
                   </v-col>
                   <v-col cols="12" md="8">
-                    <v-text-field v-model="form.city" :label="t('callback.sections.personalDetails.city')"
+                    <v-text-field
+v-model="form.city" :label="t('callback.sections.personalDetails.city')"
                       :error-messages="errors.city" required />
                   </v-col>
                   <v-col cols="12" md="6">
-                    <v-text-field v-model="form.profession" :label="t('callback.sections.personalDetails.profession')"
+                    <v-text-field
+v-model="form.profession" :label="t('callback.sections.personalDetails.profession')"
                       :error-messages="errors.profession" required />
                   </v-col>
                   <v-col cols="12" md="6">
-                    <v-text-field v-model="form.employer" :label="t('callback.sections.personalDetails.employer')"
+                    <v-text-field
+v-model="form.employer" :label="t('callback.sections.personalDetails.employer')"
                       :error-messages="errors.employer" required />
                   </v-col>
                 </v-row>
@@ -110,21 +120,25 @@
 
                 <v-row>
                   <v-col cols="12" md="6">
-                    <v-text-field v-model="form.email" :label="t('callback.sections.contact.email')" type="email"
+                    <v-text-field
+v-model="form.email" :label="t('callback.sections.contact.email')" type="email"
                       :error-messages="errors.email" required />
                   </v-col>
                   <v-col cols="12" md="6">
-                    <v-select v-model="form.preferredContactTime" :items="contactTimeOptions" item-title="label"
+                    <v-select
+v-model="form.preferredContactTime" :items="contactTimeOptions" item-title="label"
                       item-value="value" :label="t('callback.sections.contact.preferredContactTime')"
                       :error-messages="errors.preferredContactTime" required />
                   </v-col>
                   <v-col cols="12">
-                    <v-select v-model="form.insuranceCategories" :items="insuranceCategoryOptions" chips closable-chips
+                    <v-select
+v-model="form.insuranceCategories" :items="insuranceCategoryOptions" chips closable-chips
                       item-title="label" item-value="value" :label="t('callback.sections.contact.insuranceCategories')"
                       multiple :error-messages="errors.insuranceCategories" required />
                   </v-col>
                   <v-col cols="12">
-                    <v-textarea v-model="form.comment" auto-grow counter="2000"
+                    <v-textarea
+v-model="form.comment" auto-grow counter="2000"
                       :label="t('callback.sections.contact.comment')"
                       :placeholder="t('callback.sections.contact.commentPlaceholder')" :error-messages="errors.comment"
                       rows="4" />
@@ -138,7 +152,8 @@
                   <h3 class="text-h6">{{ t('callback.sections.privacy.title') }}</h3>
                 </div>
 
-                <v-checkbox v-model="form.acceptPrivacyPolicy" color="primary"
+                <v-checkbox
+v-model="form.acceptPrivacyPolicy" color="primary"
                   :error-messages="errors.acceptPrivacyPolicy">
                   <template #label>
                     {{ t('callback.sections.privacy.checkbox') }}
