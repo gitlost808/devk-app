@@ -1,0 +1,10 @@
+{
+  "editor.rulers": [80],
+  "editor.tabCompletion": "on",
+  "editor.tabSize": 2,
+  "editor.trimAutoWhitespace": true,
+  "editor.formatOnSave": true,
+  "tailwindCSS.experimental.configFile": {
+    "packages/web/tailwind.config.js": "packages/web/**"
+  }
+}
