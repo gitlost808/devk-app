@@ -22,6 +22,7 @@ describe('CallbackRequestsService', () => {
       city: 'Cologne',
       profession: 'Engineer',
       employer: 'Example Corp',
+      phoneNumber: '+49 221 1234567',
       email: 'anna@example.com',
       preferredContactTime: ContactTimePreference.AFTERNOON,
       insuranceCategories: [InsuranceCategory.CAR, InsuranceCategory.LIABILITY],
@@ -40,6 +41,10 @@ describe('CallbackRequestsService', () => {
       'callback-request-test.html',
       expect.stringContaining('Car insurance'),
     );
+    expect(storage.store).toHaveBeenCalledWith(
+      'callback-request-test.html',
+      expect.stringContaining('+49 221 1234567'),
+    );
     expect(receipt).toMatchObject({
       message: 'Callback request stored successfully.',
       fileName: 'callback-request-test.html',
@@ -57,6 +62,7 @@ describe('CallbackRequestsService', () => {
     const dto: CreateCallbackRequestDto = {
       isExistingCustomer: true,
       customerNumber: '47110815',
+      phoneNumber: '+49 221 1234567',
       email: 'anna@example.com',
       preferredContactTime: ContactTimePreference.AFTERNOON,
       insuranceCategories: [InsuranceCategory.CAR],

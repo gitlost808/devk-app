@@ -111,6 +111,10 @@
             "type": "string",
             "example": "DEVK Versicherungen"
           },
+          "phoneNumber": {
+            "type": "string",
+            "example": "+49 221 1234567"
+          },
           "email": {
             "type": "string",
             "example": "anna.schmidt@example.com"
@@ -155,6 +159,7 @@
         },
         "required": [
           "isExistingCustomer",
+          "phoneNumber",
           "email",
           "preferredContactTime",
           "insuranceCategories",

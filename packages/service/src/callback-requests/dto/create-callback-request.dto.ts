@@ -37,6 +37,8 @@ export enum InsuranceCategory {
   LIFE = 'LIFE',
 }
 
+const phoneNumberPattern = /^[0-9+()\-/\s]{6,30}$/;
+
 export class CreateCallbackRequestDto {
   @ApiProperty({ example: false })
   @IsBoolean()
@@ -96,6 +98,14 @@ export class CreateCallbackRequestDto {
   @IsNotEmpty()
   @MaxLength(160)
   employer?: string;
+
+  @ApiProperty({ example: '+49 221 1234567' })
+  @Transform(trimString)
+  @IsString()
+  @IsNotEmpty()
+  @Matches(phoneNumberPattern)
+  @MaxLength(30)
+  phoneNumber!: string;
 
   @ApiProperty({ example: 'anna.schmidt@example.com' })
   @Transform(trimString)

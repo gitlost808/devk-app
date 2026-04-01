@@ -59,6 +59,8 @@ export interface components {
             profession?: string;
             /** @example DEVK Versicherungen */
             employer?: string;
+            /** @example +49 221 1234567 */
+            phoneNumber: string;
             /** @example anna.schmidt@example.com */
             email: string;
             /**

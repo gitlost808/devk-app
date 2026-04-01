@@ -24,6 +24,7 @@ describe('callback requests api', () => {
     await submitCallbackRequest({
       isExistingCustomer: true,
       customerNumber: '47110815',
+      phoneNumber: '+49 221 1234567',
       email: 'anna@example.com',
       preferredContactTime: 'AFTERNOON',
       insuranceCategories: ['CAR'],
@@ -38,6 +39,7 @@ describe('callback requests api', () => {
         body: JSON.stringify({
           isExistingCustomer: true,
           customerNumber: '47110815',
+          phoneNumber: '+49 221 1234567',
           email: 'anna@example.com',
           preferredContactTime: 'AFTERNOON',
           insuranceCategories: ['CAR'],
