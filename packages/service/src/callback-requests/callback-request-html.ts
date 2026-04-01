@@ -19,6 +19,7 @@ const localizedCopy = {
     coreDetails: 'Core details',
     customerNumber: 'Customer number',
     preferredContactTime: 'Preferred contact time',
+    phoneNumber: 'Phone number',
     emailAddress: 'Email address',
     privacyAccepted: 'Privacy policy accepted',
     yes: 'Yes',
@@ -63,6 +64,7 @@ const localizedCopy = {
     coreDetails: 'Kerndaten',
     customerNumber: 'Kundennummer',
     preferredContactTime: 'Bevorzugte Kontaktzeit',
+    phoneNumber: 'Telefonnummer',
     emailAddress: 'E-Mail-Adresse',
     privacyAccepted: 'Datenschutzerklärung akzeptiert',
     yes: 'Ja',
@@ -238,6 +240,8 @@ export function buildCallbackRequestHtml(
           <dd>${renderValue(dto.customerNumber, copy.notProvided)}</dd>
           <dt>${escapeHtml(copy.preferredContactTime)}</dt>
           <dd>${escapeHtml(copy.contactTimeLabels[dto.preferredContactTime])}</dd>
+          <dt>${escapeHtml(copy.phoneNumber)}</dt>
+          <dd>${renderValue(dto.phoneNumber, copy.notProvided)}</dd>
           <dt>${escapeHtml(copy.emailAddress)}</dt>
           <dd>${renderValue(dto.email, copy.notProvided)}</dd>
           <dt>${escapeHtml(copy.privacyAccepted)}</dt>

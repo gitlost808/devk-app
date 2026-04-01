@@ -121,6 +121,11 @@ v-model="form.employer" :label="t('callback.sections.personalDetails.employer')"
                 <v-row>
                   <v-col cols="12" md="6">
                     <v-text-field
+v-model="form.phoneNumber" :label="t('callback.sections.contact.phoneNumber')" type="tel"
+                      :error-messages="errors.phoneNumber" required />
+                  </v-col>
+                  <v-col cols="12" md="6">
+                    <v-text-field
 v-model="form.email" :label="t('callback.sections.contact.email')" type="email"
                       :error-messages="errors.email" required />
                   </v-col>
@@ -234,6 +239,7 @@ type FormState = {
   city: string;
   profession: string;
   employer: string;
+  phoneNumber: string;
   email: string;
   preferredContactTime: ContactTimeValue | null;
   insuranceCategories: InsuranceCategoryValue[];
@@ -275,6 +281,7 @@ function createInitialFormState(): FormState {
     city: '',
     profession: '',
     employer: '',
+    phoneNumber: '',
     email: '',
     preferredContactTime: null,
     insuranceCategories: [],
@@ -293,6 +300,7 @@ function createEmptyErrors(): ValidationErrors {
     city: [],
     profession: [],
     employer: [],
+    phoneNumber: [],
     email: [],
     preferredContactTime: [],
     insuranceCategories: [],
@@ -373,7 +381,9 @@ function addError(
 
 function validateForm(state: FormState): ValidationErrors {
   const nextErrors = createEmptyErrors();
+  const phonePattern = /^[0-9+()\-/\s]{6,30}$/;
   const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  const trimmedPhoneNumber = state.phoneNumber.trim();
   const trimmedEmail = state.email.trim();
 
   if (state.isExistingCustomer && !state.customerNumber.trim()) {
@@ -399,6 +409,12 @@ function validateForm(state: FormState): ValidationErrors {
     if (!state.employer.trim()) {
       addError(nextErrors, 'employer', t('callback.validation.employerRequired'));
     }
+  }
+
+  if (!trimmedPhoneNumber) {
+    addError(nextErrors, 'phoneNumber', t('callback.validation.phoneNumberRequired'));
+  } else if (!phonePattern.test(trimmedPhoneNumber)) {
+    addError(nextErrors, 'phoneNumber', t('callback.validation.phoneNumberInvalid'));
   }
 
   if (!trimmedEmail) {
@@ -474,6 +490,7 @@ async function handleSubmit() {
         city: form.isExistingCustomer ? undefined : form.city.trim(),
         profession: form.isExistingCustomer ? undefined : form.profession.trim(),
         employer: form.isExistingCustomer ? undefined : form.employer.trim(),
+        phoneNumber: form.phoneNumber.trim(),
         email: form.email.trim(),
         preferredContactTime: form.preferredContactTime,
         insuranceCategories: [...form.insuranceCategories],

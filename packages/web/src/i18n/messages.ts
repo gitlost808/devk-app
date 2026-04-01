@@ -96,6 +96,7 @@ export const messages = {
         contact: {
           eyebrow: 'Kontakt',
           title: 'Wie soll sich unser Team vorbereiten?',
+          phoneNumber: 'Telefonnummer',
           email: 'E-Mail-Adresse',
           preferredContactTime: 'Bevorzugte Kontaktzeit',
           insuranceCategories: 'Versicherungsinteressen',
@@ -148,6 +149,8 @@ export const messages = {
         cityRequired: 'Der Wohnort ist erforderlich.',
         professionRequired: 'Der Beruf ist erforderlich.',
         employerRequired: 'Der Arbeitgeber ist erforderlich.',
+        phoneNumberRequired: 'Die Telefonnummer ist erforderlich.',
+        phoneNumberInvalid: 'Bitte geben Sie eine gültige Telefonnummer ein.',
         emailRequired: 'Die E-Mail-Adresse ist erforderlich.',
         emailInvalid: 'Bitte geben Sie eine gültige E-Mail-Adresse ein.',
         preferredContactTimeRequired: 'Die bevorzugte Kontaktzeit ist erforderlich.',
@@ -246,6 +249,7 @@ export const messages = {
         contact: {
           eyebrow: 'Contact setup',
           title: 'How should the team prepare?',
+          phoneNumber: 'Phone number',
           email: 'Email address',
           preferredContactTime: 'Preferred contact time',
           insuranceCategories: 'Insurance categories of interest',
@@ -298,6 +302,8 @@ export const messages = {
         cityRequired: 'City is required.',
         professionRequired: 'Profession is required.',
         employerRequired: 'Employer is required.',
+        phoneNumberRequired: 'Phone number is required.',
+        phoneNumberInvalid: 'Enter a valid phone number.',
         emailRequired: 'Email address is required.',
         emailInvalid: 'Enter a valid email address.',
         preferredContactTimeRequired: 'Preferred contact time is required.',
